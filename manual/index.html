@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StajPilot User Manual</title>
+  <meta name="description" content="StajPilot user manual: live controls, Song Mode, Setlists, FX Scenes, PILOT editing, Morph, tuner and external controllers.">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/manual.css">
+</head>
+<body class="doc-page">
+  <header class="site-header"><div class="header-inner">
+    <a class="wordmark" href="../index.html" aria-label="StajPilot Home">Staj<span class="pilot">Pilot</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Home</a><a href="../ios/index.html">iPhone &amp; iPad</a><a href="../android/index.html">Android</a><a href="index.html" aria-current="page">Manual</a>
+    </nav>
+  </div></header>
+  <main>
+    <div class="doc-intro">
+      <p class="eyebrow">STAJ / SONG / PILOT</p>
+      <h1>StajPilot User Manual</h1>
+      <p class="lede">Controls, settings and live workflows through version 3.0.1.</p>
+      <p>Each feature is marked <span class="doc-tag">Wi-Fi</span> or <span class="doc-tag usb">USB MIDI</span>. Stage 3 is developed for Wi-Fi first. Some features or behavior differ on USB MIDI because of limits on the data the PROFILER sends.</p>
+    </div>
+    <div class="doc-grid">
+      <nav class="doc-toc" aria-label="Manual contents">
+        <h2>Contents</h2>
+        <a href="#getting-started">Getting started</a>
+        <a href="#staj">STAJ live controls</a>
+        <a href="#usb-sync">USB MIDI synchronization</a>
+        <a href="#songs">Song Mode</a>
+        <a href="#setlists">Setlists</a>
+        <a href="#scenes">FX Scenes</a>
+        <a href="#pilot">PILOT editing</a>
+        <a href="#morph">Morph</a>
+        <a href="#tuner">Tuner &amp; tempo</a>
+        <a href="#controllers">External controllers</a>
+        <a href="#settings">Settings</a>
+        <a href="../midi/index.html">MIDI specification &rarr;</a>
+      </nav>
+      <div class="doc-content">
+        <section id="getting-started">
+          <h2>Getting started <span class="doc-tag">Wi-Fi</span> <span class="doc-tag usb">USB MIDI</span></h2>
+          <ul>
+            <li><strong>Choose a connection:</strong> <a href="../ios/index.html#quick-connect">iPhone &amp; iPad USB</a>, <a href="../android/index.html#quick-connect">Android USB</a>, or the Wi-Fi guide for <a href="../ios/index.html#wifi">iPhone &amp; iPad</a> or <a href="../android/index.html#wifi">Android</a>.</li>
+            <li>Open <strong>SETTING</strong> (gear), choose <strong>PLAYER</strong>, <strong>MK1</strong> or <strong>MK2</strong>, then set <strong>PLAYER LEVEL</strong> to the level installed on your Player. These settings do not change your PROFILER. Tap <strong>SAVE</strong>.</li>
+            <li>Choose <strong>DEMO</strong> to explore without hardware. Demo mode does not send commands to the PROFILER.</li>
+          </ul>
+          <p class="doc-warning">Before using Wi-Fi, read the <a href="../index.html#wifi-notice">precautions and in-app notice</a>. Keep the PROFILER's USB cable disconnected while using Wi-Fi mode, and use one Wi-Fi controller at a time.</p>
+        </section>
+        <section id="staj">
+          <h2>STAJ live controls <span class="doc-tag">Wi-Fi</span> <span class="doc-tag usb">USB MIDI</span></h2>
+          <p>STAJ shows the current rig and amp information, bank, slot, tempo, tuner and available FX blocks. Tap a block to toggle it; tap a slot to select its rig. On a Player or in Performance Mode, use the bank and slot controls. On larger PROFILERs in Browser Mode, use rig navigation instead.</p>
+          <figure class="doc-photo"><a href="../assets/images/wifi-staj-2-0-7.png"><img src="../assets/images/wifi-staj-2-0-7.png" width="2000" height="1200" loading="lazy" alt="STAJ screen with eight FX blocks, Fixed FX, rig information, tempo and five slots"></a><figcaption>STAJ on a connected Android tablet. Controls vary by connection and PROFILER model.</figcaption></figure>
+          <ul>
+            <li><strong>Effects:</strong> Effect names, colors and assignment indicators show what is available. Player FX 1/2 and Effect I-IV assignments depend on device and settings.</li>
+            <li><strong>Fixed FX:</strong> Supported Wi-Fi states and Morph values update live. See <a href="#usb-sync">USB MIDI synchronization</a> for when these states refresh over USB.</li>
+            <li><strong>Amp box:</strong> Select AMPBOX content in SETTING. Song labels and optional amp artwork are app data. They do not change your KEMPER rig names or amp parameters.</li>
+            <li><strong>Wi-Fi shortcut:</strong> Hold an FX block to open that block in PILOT without also toggling it. Fixed FX PRE and POST open their own sections.</li>
+          </ul>
+        </section>
+        <section id="usb-sync">
+          <h2>USB MIDI synchronization <span class="doc-tag usb">USB MIDI</span></h2>
+          <p><strong>USB MIDI is not one-way, but it is not fully synchronized.</strong> StajPilot can send commands and receive supported MIDI messages and replies. A change made on the PROFILER or in Rig Manager may not appear immediately in StajPilot, even when the app can control that function.</p>
+          <p class="doc-warning"><strong>We avoid frequent millisecond-interval polling just to make USB MIDI controls appear bidirectional.</strong> This is a deliberate design choice to avoid unnecessary traffic to the PROFILER. StajPilot reads values when needed and offers periodic updates only for specific features, such as the optional Morph position display.</p>
+          <table class="doc-table">
+            <thead><tr><th scope="col">Feature</th><th scope="col">When it updates over USB MIDI</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Rig, bank, slot &amp; rig FX</th><td>STAJ uses the supported MIDI messages the PROFILER sends. Some details are requested after a rig change. Not every change made on the PROFILER is reported live.</td></tr>
+              <tr><th scope="row">Fixed FX</th><td>On supported setups, StajPilot requests the states after a rig change. It does not continuously poll Fixed FX for changes. A Fixed FX change made on the PROFILER can therefore leave the display showing the previous state. USB MIDI Fixed FX touch controls are unavailable on MK1 and in Browser Mode.</td></tr>
+              <tr><th scope="row">PILOT parameter values</th><td>The editor requests values for supported controls when needed, such as when you open a block. It does not continuously track knob or parameter changes made on the PROFILER or in Rig Manager.</td></tr>
+              <tr><th scope="row">Morph position</th><td><strong>Leave MORPH set to NONE unless you need the live position display.</strong> If you need it, use <strong>SLOW</strong> (one request every 600 ms) to limit MIDI traffic. NONE leaves periodic requests off; it does not disable Morph on the PROFILER. This is not Wi-Fi A/B editing or Fixed FX Morph.</td></tr>
+              <tr><th scope="row">Tempo &amp; tuner</th><td>The tuner displays note and cents data received from the PROFILER. Tempo uses its own refresh requests, including after a rig change or an app Tap Tempo action; it does not make other controls live.</td></tr>
+            </tbody>
+          </table>
+          <p class="doc-warning">While editing in USB MIDI PILOT, make changes in StajPilot rather than on the PROFILER or in Rig Manager at the same time. If you edited elsewhere, reopen the block to read its values again and verify them before saving. Use <strong>STORE on the PROFILER</strong> to keep the rig changes.</p>
+        </section>
+        <section id="songs">
+          <h2>Song Mode <span class="doc-tag">Wi-Fi</span> <span class="doc-tag usb">USB MIDI</span></h2>
+          <p><strong>Song Mode, Setlists and FX Scenes are StajPilot features, not built-in KEMPER PROFILER functions.</strong> Their definitions are stored in StajPilot, not in PROFILER rigs.</p>
+          <p>A Song is your app-side label for a PROFILER bank or Performance. You can name up to <strong>125 banks</strong> and give each bank five slot names and subnames. You can also assign amp images.</p>
+          <ol>
+            <li>Set <strong>AMPBOX</strong> to <strong>SONG</strong> to show your Song and slot labels in STAJ.</li>
+            <li>Tap the music-note button near the rig name to open <strong>Song Select</strong>. Tap a bank to select it, or hold a Song tile to edit it.</li>
+            <li>Export your Song library from the app to keep a backup. Use the <a href="../editor/index.html">web Song Editor</a> to edit a Song file and import it back.</li>
+          </ol>
+          <p>Song selection is unavailable in Browser Mode. Back up Songs before uninstalling; deleting the app may remove local data. Stage 3 Setlists use Song banks but are a separate feature.</p>
+        </section>
+        <section id="setlists">
+          <h2>Setlists <span class="doc-tag">Wi-Fi</span></h2>
+          <p>A StajPilot Setlist puts existing Song banks in a show order without changing the banks or creating a setlist on the PROFILER. In this version you can keep <strong>10 lists of 20 positions</strong>. Empty slots and repeated banks are allowed.</p>
+          <ol>
+            <li>Turn on <strong>SETLIST MODE</strong> in SETTING. Open the list with the Song button; when a list position is shown in STAJ, its button opens the list too.</li>
+            <li>Select a list using <strong>01&ndash;10</strong>. Tap the name or pencil to rename it. Hold a position to assign a bank; <strong>CLEAR SLOT</strong> removes only that assignment.</li>
+            <li>Tap an assigned position to load it. Use <strong>REORDER</strong> to drag positions into a different order, then <strong>DONE</strong>. The clear-all control in the list header clears only the selected list's positions after confirmation.</li>
+          </ol>
+          <p><strong>S2 1</strong> means Setlist 2, position 1. Previous/next Song skips empty and unavailable positions. To keep the setlist in order, navigate in StajPilot or use a controller connected to the app; the PROFILER's own bank switches do not follow the app's setlist.</p>
+          <p><a href="../setlist-editor/index.html">Open the web Setlist Editor preview</a>. App import and export are coming with StajPilot 3.0.2; earlier versions cannot use <code>.stajset</code> files.</p>
+          <figure class="doc-photo"><a href="../assets/images/manual-setlist.jpg"><img src="../assets/images/manual-setlist.jpg" width="1280" height="800" loading="lazy" alt="Setlist selection screen with ten lists and twenty positions"></a><figcaption>Selected list, bank assignments, and REORDER.</figcaption></figure>
+        </section>
+        <section id="scenes">
+          <h2>FX Scenes <span class="doc-tag">Wi-Fi</span></h2>
+          <p>StajPilot can store four local scenes per rig slot. A scene stores on/off states for up to <strong>16 supported blocks</strong>: eight rig FX plus six Fixed FX PRE and two Fixed FX POST. The PROFILER does not store the scene itself. A scene does not store effect parameter values.</p>
+          <ol>
+            <li>Hold a STAJ slot button to open its scene editor. Select Scene 1&ndash;4, switch it ON, and set the blocks in its combination. A scene with every effect OFF is valid.</li>
+            <li>Tap <strong>SAVE</strong> to keep the scene in StajPilot. The four small squares near a STAJ slot show which scenes are enabled.</li>
+            <li>Recall a scene with StajPilot's mapped controller commands. An empty or unsupported FX block is skipped at recall. On larger PROFILER models, use Performance Mode.</li>
+          </ol>
+          <p class="doc-warning"><strong>Scene recall changes the live rig's actual FX states.</strong> Saving the rig afterward also saves those states. When editing the rig itself, save it with the effect states you want stored, without recalling an unwanted scene first.</p>
+          <figure class="doc-photo"><a href="../assets/images/manual-scenes.jpg"><img src="../assets/images/manual-scenes.jpg" width="2000" height="1200" loading="lazy" alt="FX Scenes editor with four scenes, eight rig FX and eight Fixed FX blocks"></a><figcaption>Each scene has its own enabled switch and FX combination.</figcaption></figure>
+        </section>
+        <section id="pilot">
+          <h2>PILOT editing <span class="doc-tag">Wi-Fi</span> <span class="doc-tag usb">USB MIDI</span></h2>
+          <p>Select a block to edit its parameters. On supported setups, PILOT also provides RIG, INPUT, AMP, CABINET, OUTPUT and Fixed FX sections. Use the presented knobs and switches or the focused adjustment area. Numeric entry is available for supported controls.</p>
+          <ul>
+            <li><strong>CHANGE EFFECT:</strong> Choose a supported effect type, defaults or a preset. Available types and presets depend on the connection, model and Player Level.</li>
+            <li><strong>COPY / PASTE / SAVE PRESET:</strong> Copy a block to another compatible block or rig, or save it as a local user preset. Wi-Fi editing preserves supported A/B Morph endpoints.</li>
+            <li><strong>Navigation:</strong> Swipe on the upper rig or FX area to step between slots. <strong>PILOT Cross-Bank</strong> allows the swipe to continue into another bank; in Wi-Fi Setlist Mode it follows setlist order.</li>
+            <li><strong>Wi-Fi saving:</strong> Supported changes update in both directions. A yellow rig name signals changes; hold the name in STAJ or PILOT to save.</li>
+            <li><strong>USB MIDI saving:</strong> Use <strong>STORE on the PROFILER</strong>. See <a href="#usb-sync">USB MIDI synchronization</a> before editing. USB MIDI PILOT is unavailable in MK1/MK2 Browser Mode.</li>
+          </ul>
+          <figure class="doc-photo"><a href="../assets/images/wifi-pilot-2-0-7.png"><img src="../assets/images/wifi-pilot-2-0-7.png" width="2000" height="1200" loading="lazy" alt="Wi-Fi PILOT editing screen with Dual Delay selected and its adjustable parameters"></a><figcaption>Wi-Fi PILOT parameter editing and FX tools.</figcaption></figure>
+        </section>
+        <section id="morph">
+          <h2>Morph <span class="doc-tag">Wi-Fi</span> <span class="doc-tag usb">USB MIDI</span></h2>
+          <p>Base (A) and Morph (B) are two endpoints of a rig. In Wi-Fi mode, reselect the active slot or use the Morph control; the PROFILER's rise and fall settings apply to a normal Morph trigger.</p>
+          <ul>
+            <li><strong>Wi-Fi:</strong> The Morph bar shows position, and compatible PILOT controls show the two values and the live position between them. Select the intended endpoint before editing it; use the endpoint colors to distinguish the two. Supported Fixed FX also show their Morph range in STAJ.</li>
+            <li><strong>USB MIDI:</strong> Leave the optional live Morph position display off (<strong>NONE</strong>) unless needed. If you use it, <strong>SLOW</strong> is recommended. See <a href="#usb-sync">USB MIDI synchronization</a>.</li>
+          </ul>
+        </section>
+        <section id="tuner">
+          <h2>Tuner &amp; tempo <span class="doc-tag">Wi-Fi</span> <span class="doc-tag usb">USB MIDI</span></h2>
+          <ul>
+            <li><strong>Tuner:</strong> Hold the bank/slot display in STAJ to enter the tuner where supported. Choose needle or strobe in <strong>SETTING</strong>. <strong>FULLSCREEN TUNER</strong> expands the display.</li>
+            <li><strong>Custom Tuner:</strong> Edit and rename one of three profiles. Set per-string E A D G B E offsets from &minus;15.0 to +15.0 cents in needle mode. This changes StajPilot's reference display, not the PROFILER's stored reference pitch.</li>
+            <li><strong>Tap Tempo:</strong> Tap the tempo control to set the beat. Hold it to open direct BPM entry where available.</li>
+          </ul>
+          <figure class="doc-photo"><a href="../assets/images/manual-tuner.jpg"><img src="../assets/images/manual-tuner.jpg" width="1600" height="900" loading="lazy" alt="Compact tuner visible within the STAJ screen rather than in full-screen mode"></a><figcaption>The compact tuner in STAJ.</figcaption></figure>
+        </section>
+        <section id="controllers">
+          <h2>External controllers <span class="doc-tag">Wi-Fi</span> <span class="doc-tag usb">USB MIDI</span></h2>
+          <h3>Bluetooth MIDI pedals</h3>
+          <p>Connect a supported pedal such as M-VAVE Chocolate to StajPilot, not to the PROFILER's Wi-Fi. Use <strong>APP MIDI CH</strong> for app commands. For Wi-Fi Setlists, FX Scenes, navigation, and effect control, use the <a href="../midi/index.html">StajPilot Wi-Fi MIDI specification</a>. These mappings are not a USB MIDI specification. Follow your platform guide for pedal setup with USB MIDI.</p>
+          <h3>Keyboard and gamepad <span class="doc-tag">Wi-Fi</span></h3>
+          <ol>
+            <li>Put an 8BitDo Micro in <strong>keyboard mode</strong> and pair it in your phone or tablet's Bluetooth settings.</li>
+            <li>In StajPilot, open the keyboard icon in <strong>SETTING</strong>. Turn on <strong>KEYBOARD CONTROL</strong>, pick a button and assign an input key and actions. Unused buttons can stay unassigned; use a distinct key for each mapped button.</li>
+            <li>Assign short and long press actions, up to 30 in total. For Morph, choose normal triggering or press/release for momentary operation. Test Bluetooth range in the venue before performing.</li>
+          </ol>
+          <figure class="doc-photo"><a href="../assets/images/manual-keyboard.jpg"><img src="../assets/images/manual-keyboard.jpg" width="2000" height="1200" loading="lazy" alt="Keyboard Control screen showing the Micro button map and input and action selectors"></a><figcaption>The Keyboard Control mapping screen.</figcaption></figure>
+        </section>
+        <section id="settings">
+          <h2>Settings <span class="doc-tag">Wi-Fi</span> <span class="doc-tag usb">USB MIDI</span></h2>
+          <ul>
+            <li><strong>DEVICE / PLAYER LEVEL:</strong> Match the physical device and Player upgrade level before editing.</li>
+            <li><strong>MAXBANK / BANK WRAP:</strong> Limit bank navigation or wrap between the ends. Lowering MAXBANK does not delete your Songs or list entries.</li>
+            <li><strong>AMPBOX:</strong> Choose SONG labels, RIG SUB amp information, Performance information where supported, or NONE. <strong>AMP IMAGE</strong> controls whether assigned artwork is shown.</li>
+            <li><strong>MORE KNOBS:</strong> In Wi-Fi STAJ, choose the expanded control display or the simpler display. Available controls depend on the device.</li>
+            <li><strong>SETLIST MODE / KEYBOARD CONTROL:</strong> Wi-Fi options. Turning off Setlist Mode returns to ordinary Song selection without deleting your lists.</li>
+          </ul>
+          <p>Use <strong>SAVE</strong> to apply settings or <strong>QUIT</strong> to leave without applying them. Settings are separate from saving a rig.</p>
+        </section>
+      </div>
+    </div>
+    <div class="legal">
+      <p>StajPilot is an independent third-party application and is not affiliated with or endorsed by Kemper GmbH.</p>
+      <p>Compatibility and proper operation with KEMPER PROFILER devices are not guaranteed.</p>
+      <p>Changes to device hardware, firmware, communication protocols, or operating systems may affect, limit, or discontinue some or all functionality.</p>
+      <p>Test your full setup before using it at an important event.</p>
+      <p>Continued updates and support for StajPilot are not guaranteed.</p>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>StajPilot &copy; 2026</span><div class="footer-links">
+    <a href="../midi/index.html">Wi-Fi MIDI specification</a><a href="../editor/index.html">Song Editor</a><a href="../support/index.html">Support</a><a href="../privacy/index.html">Privacy</a>
+  </div></div></footer>
+</body>
+</html>

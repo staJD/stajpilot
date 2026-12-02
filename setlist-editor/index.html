@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101216">
+  <title>Setlist Editor | StajPilot</title>
+  <link rel="stylesheet" href="../editor/editor.css">
+  <link rel="stylesheet" href="setlist.css">
+  <script src="../editor/model.js" defer></script>
+  <script src="../editor/vendor/pako.umd.min.js" defer></script>
+  <script src="../editor/file_codec.js" defer></script>
+  <script src="setlist-file.js" defer></script>
+  <script src="setlist.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="../index.html" aria-label="StajPilot home">
+      <img src="../assets/images/stajpilot-wordmark.png" alt="StajPilot" width="153" height="36">
+    </a>
+    <span class="header-divider" aria-hidden="true"></span>
+    <span class="product-name">Setlist Editor</span>
+  </header>
+
+  <main class="setlist-main">
+    <aside class="setlist-preview-notice" aria-labelledby="preview-title">
+      <strong id="preview-title">Coming soon</strong>
+      <p>Preview the editor in your browser. Importing or exporting <code>.stajset</code> files in the app requires <strong>StajPilot 3.0.2 or later</strong>.</p>
+    </aside>
+    <section class="setlist-toolbar" aria-labelledby="book-title">
+      <div>
+        <h1 id="book-title">Setlists</h1>
+        <p class="count" id="book-count"></p>
+      </div>
+      <div class="toolbar-actions">
+        <button class="button secondary" id="import-button" type="button">Import .stajset</button>
+        <input id="import-file" type="file" accept=".stajset" hidden>
+        <button class="button primary" id="export-button" type="button">Export all 20</button>
+      </div>
+    </section>
+
+    <div class="setlist-selector" id="setlists" role="group" aria-label="Select a setlist"></div>
+
+    <section class="setlist-editor" aria-label="Selected setlist">
+      <div class="setlist-heading">
+        <div class="name-field">
+          <label class="field-label" for="setlist-name" id="setlist-label">SETLIST 01</label>
+          <input id="setlist-name" type="text" maxlength="32" autocomplete="off">
+        </div>
+        <span class="count slot-count" id="slot-count"></span>
+      </div>
+      <div class="song-reference">
+        <span class="count song-source" id="song-source">Song list (optional)</span>
+        <div class="toolbar-actions">
+          <button class="button secondary" id="load-songs" type="button">Load Song List</button>
+          <button class="button quiet" id="unload-songs" type="button" hidden>Unload</button>
+          <input id="song-file" type="file" accept=".stajpilot" hidden>
+        </div>
+      </div>
+      <div class="slot-grid" id="slots" role="group" aria-label="Bank slots"></div>
+    </section>
+    <p class="setlist-status" id="status" role="status"></p>
+
+    <footer class="setlist-footer" aria-label="Compatibility">
+      <p>Compatibility and proper operation with KEMPER PROFILER devices are not guaranteed.</p>
+      <p>Changes to device hardware, firmware, communication protocols, or operating systems may affect, limit, or discontinue some or all functionality.</p>
+      <p>Test your full setup before using it at an important event.</p>
+      <p>Continued updates and support for StajPilot are not guaranteed.</p>
+    </footer>
+  </main>
+
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <form method="dialog" class="dialog-content">
+      <h2 id="import-title">Replace all 20 setlists?</h2>
+      <p id="import-summary"></p>
+      <div class="dialog-actions">
+        <button class="button secondary" value="cancel" autofocus>Cancel</button>
+        <button class="button primary" value="replace">Replace setlists</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="bank-dialog" aria-labelledby="bank-dialog-title">
+    <div class="dialog-content">
+      <h2 id="bank-dialog-title"></h2>
+      <input id="bank-search" type="search" placeholder="Bank number or song name" aria-label="Find a bank" autocomplete="off" autofocus>
+      <p id="bank-result-count" class="count bank-result-count" role="status"></p>
+      <div id="bank-results" class="bank-results" role="group" aria-label="Banks"></div>
+      <div class="dialog-actions">
+        <button class="button danger" id="clear-bank" type="button">Clear slot</button>
+        <button class="button secondary" id="cancel-bank" type="button">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

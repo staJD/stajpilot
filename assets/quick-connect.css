@@ -1,4 +1,21 @@
 /* Connection essentials appear before the platform screenshots. */
+.connection-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+.connection-switcher a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-weight: 700;
+}
+.connection-switcher a:hover { border-color: var(--accent-link); }
+.connection-switcher a:focus-visible { outline: 2px solid var(--accent-link); outline-offset: 2px; }
 .quick-connect {
   margin: 26px 0;
   padding: 22px 0;
@@ -6,6 +23,8 @@
   border-bottom: 1px solid var(--border);
   scroll-margin-top: 20px;
 }
+.quick-connect.wifi-guide { border-top-color: var(--accent-link); }
+.quick-connect.wifi-guide .quick-connect-heading p { color: var(--ink-dim); }
 .quick-connect .quick-connect-heading {
   display: flex;
   flex-wrap: wrap;

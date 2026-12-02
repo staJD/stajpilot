@@ -1,34 +1,26 @@
 .home-page { letter-spacing: 0; }
 .home-page .header-inner, .home-page .footer-inner { max-width: 1160px; }
 .home-page main { max-width: 1120px; padding: 44px 24px 64px; }
-.home-page .wordmark, .home-page .plat-eyebrow { letter-spacing: 0; }
+.home-page .wordmark { letter-spacing: 0; }
 .home-page h1 { font-size: 44px; letter-spacing: 0; margin-bottom: 4px; }
 .home-page h2 { font-size: 30px; border: 0; padding: 0; margin: 0 0 16px; }
 .home-page h3 { font-size: 20px; margin-top: 0; }
 .home-page .lede { font-size: 25px; color: var(--ink); margin-bottom: 14px; }
-.home-page .intro-copy { max-width: 760px; color: #c7cbd2; }
 .home-page .eyebrow { font-size: 13px; font-weight: 750; color: #70b4ff; margin: 0 0 8px; }
 .home-page .model-line { font-size: 13px; font-weight: 650; color: var(--ink-dim); }
 .home-page .store-links { align-items: center; margin: 24px 0 20px; }
 .home-page .btn-primary { background: #0866ed; border-color: #0866ed; color: #fff; }
 .home-page .btn-primary:hover { background: #207bff; }
 .home-page .text-link { display: inline-block; font-weight: 700; padding: 8px 0; }
-.home-page .store-links .text-link { margin-left: 8px; }
-.home-page .offer { margin-bottom: 8px; }
-.home-page .offer strong { color: #ffdd5e; }
-.home-page .offer strong > span { font-size: 24px; white-space: nowrap; }
-.home-page .offer-detail { display: block; font-size: 15px; color: #c7cbd2; margin-top: 4px; }
 .home-page .release-note, .home-page .inline-note { font-size: 14px; color: var(--ink-dim); }
-.home-page .update-notice { border-top: 2px solid var(--accent); border-bottom: 1px solid var(--border); padding: 22px 0; margin: 26px 0; }
-.home-page .update-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; }
-.home-page .update-heading h2 { font-size: 26px; margin: 0; }
-.home-page .update-status { color: #ffdd5e; font-size: 16px; font-weight: 700; margin: 0; }
-.home-page .update-summary { margin: 12px 0 22px; color: #c7cbd2; }
-.home-page .update-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-.home-page .update-details > div { min-width: 0; }
-.home-page .update-details h3 { font-size: 18px; margin: 0 0 12px; }
-.home-page .wifi-precautions h3 { color: #ffdd5e; }
-.home-page .wifi-precautions ul { margin: 0; padding-left: 22px; }
+.home-page .guide-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.home-page .guide-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; font-weight: 700; }
+.home-page .release-history { max-width: 830px; }
+.home-page .release-history article { border-top: 1px solid var(--border); padding: 15px 0; }
+.home-page .release-history h3 { margin: 0 0 6px; }
+.home-page .release-history h3 span { color: var(--ink-dim); font-size: 14px; font-weight: 550; margin-inline-start: 8px; }
+.home-page .release-history p { margin: 0; color: #c7cbd2; }
+.home-page .wifi-precautions { margin: 14px 0; padding-left: 22px; }
 .home-page .wifi-precautions li { margin-bottom: 14px; }
 .home-page .wifi-consent p { margin: 0 0 10px; color: #c7cbd2; }
 .home-page .wifi-consent strong { color: var(--ink); }
@@ -40,32 +32,17 @@
 .home-page .mode-nav a { font-size: 15px; font-weight: 700; padding: 6px 0; }
 .home-page [id] { scroll-margin-top: 24px; }
 .home-page .product-photo { margin: 24px 0; }
-.home-page .product-photo img { display: block; width: 100%; height: auto; }
-.home-page .product-photo a { display: block; }
+.home-page .product-photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(400px, 54svh); }
+.home-page .product-photo a { display: inline-block; max-width: 100%; }
 .home-page .intro-photo { margin: 22px 0 28px; }
 .home-page .product-photo figcaption { font-size: 13px; color: var(--ink-dim); margin-top: 10px; }
-.home-page .feature-columns, .home-page .photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
-.home-page .feature-columns { margin: 28px 0 4px; }
-.home-page .feature-columns p { color: #c7cbd2; }
-.home-page .song-details { align-items: start; }
-.home-page .song-details .product-photo { margin: 0; }
-.home-page .song-details h3:not(:first-child) { margin-top: 24px; }
-.home-page .settings-guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 36px; margin: 28px 0; }
-.home-page .settings-guide > div { min-width: 0; }
-.home-page .settings-guide dl { margin: 0; }
-.home-page .settings-guide dt { font-size: 15px; font-weight: 750; margin-top: 18px; }
-.home-page .settings-guide dd { margin: 5px 0 0; font-size: 16px; color: #c7cbd2; }
-.home-page .next-update { display: inline-block; font-size: 12px; color: #ffdd5e; margin-left: 6px; }
+.home-page .feature-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 30px; margin: 22px 0 4px; }
+.home-page .feature-columns h3 { margin: 0 0 6px; }
+.home-page .feature-columns p { margin: 0; color: #c7cbd2; }
+.home-page .connection-overview > div { border-top: 1px solid var(--border); padding-top: 14px; }
 .home-page .compatibility-note { border-top: 1px solid var(--border); padding: 18px 0 0; margin: 24px 0; }
 .home-page .compatibility-note summary { cursor: pointer; font-size: 16px; font-weight: 700; color: #70b4ff; }
 .home-page .compatibility-note summary:focus-visible { outline: 2px solid #70b4ff; outline-offset: 5px; }
-.home-page .photo-pair { gap: 20px; }
-.home-page .save-warning { font-size: 24px; font-weight: 750; color: #ffdd5e; }
-.home-page .editing-notes { padding-left: 22px; }
-.home-page .editing-notes li { margin-bottom: 16px; color: #c7cbd2; }
-.home-page .editing-notes strong { color: #fff; }
-.home-page .model-note + h2 { margin-top: 38px; }
-.home-page .plat-sub { display: block; }
 .skip-link { position: absolute; top: -100px; left: 16px; padding: 8px 14px; background: #fff; color: #000; z-index: 10; }
 .skip-link:focus { top: 8px; }
 @media (max-width: 640px) {
@@ -73,11 +50,6 @@
   .home-page h1 { font-size: 38px; }
   .home-page h2 { font-size: 26px; }
   .home-page .lede { font-size: 22px; }
-  .home-page .update-details { grid-template-columns: 1fr; gap: 16px; }
-  .home-page .feature-columns, .home-page .photo-pair { grid-template-columns: 1fr; gap: 16px; }
-  .home-page .settings-guide { grid-template-columns: 1fr; gap: 28px; }
-  .home-page .photo-pair .product-photo { margin: 8px 0; }
-  .home-page .store-links .text-link { margin-left: 0; }
+  .home-page .feature-columns { grid-template-columns: 1fr; gap: 16px; }
   .home-page .home-section { margin-top: 28px; padding-top: 28px; }
-  .home-page .save-warning { font-size: 22px; }
 }

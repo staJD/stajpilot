@@ -1,0 +1,34 @@
+.doc-page main { max-width: 1140px; padding: 34px 24px 56px; letter-spacing: 0; }
+.doc-intro { max-width: 730px; margin-bottom: 24px; }
+.doc-intro .lede { margin-bottom: 10px; }
+.doc-grid { display: grid; grid-template-columns: minmax(174px, 222px) minmax(0, 1fr); gap: 30px; }
+.doc-toc { position: sticky; top: 18px; align-self: start; border-inline-end: 1px solid var(--border); padding-inline-end: 10px; }
+.doc-toc h2 { font-size: 15px; margin: 0 0 6px; padding: 0; border: 0; }
+.doc-toc a { display: flex; align-items: center; min-height: 35px; color: var(--accent-link); text-decoration: none; overflow-wrap: anywhere; }
+.doc-toc a:hover { text-decoration: underline; }
+.doc-page a:focus-visible { outline: 2px solid var(--accent-link); outline-offset: 3px; }
+.doc-content { min-width: 0; }
+.doc-content section { border-top: 1px solid var(--border); padding: 16px 0 24px; scroll-margin-top: 20px; }
+.doc-content h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 25px; margin: 0 0 12px; border: 0; padding: 0; }
+.doc-content h3 { font-size: 18px; margin: 18px 0 7px; }
+.doc-content p, .doc-content li { overflow-wrap: anywhere; }
+.doc-content ul, .doc-content ol { margin: 10px 0 15px; padding-inline-start: 22px; }
+.doc-content li + li { margin-top: 6px; }
+.doc-tag { display: inline-block; padding: 2px 6px; border-radius: 3px; border: 1px solid currentColor; color: #76d1db; font-size: 12px; font-weight: 700; }
+.doc-tag.usb { color: #dfbb81; }
+.doc-photo { margin: 16px 0; max-width: 740px; }
+.doc-photo img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; }
+.doc-photo figcaption { margin-top: 6px; color: var(--ink-dim); font-size: 13px; }
+.doc-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.doc-table th, .doc-table td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+.doc-table thead th { color: var(--ink-dim); }
+.doc-table tbody th { font-weight: 650; }
+.doc-table code { white-space: normal; }
+.doc-warning { border-inline-start: 3px solid #dfbb81; padding-inline-start: 12px; }
+@media (max-width: 700px) {
+  .doc-page main { padding: 24px 16px 40px; }
+  .doc-grid { display: block; }
+  .doc-toc { position: static; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2px 10px; border: 0; padding: 0 0 16px; }
+  .doc-toc h2 { grid-column: 1 / -1; }
+  .doc-toc a { min-height: 44px; }
+}

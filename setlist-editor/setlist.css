@@ -1,0 +1,153 @@
+.setlist-main {
+  max-width: 1104px;
+  margin-inline: auto;
+  padding: 0 clamp(14px, 3%, 26px);
+}
+.setlist-preview-notice {
+  margin-top: 16px;
+  padding: 7px 0 7px 10px;
+  border-inline-start: 3px solid var(--gold);
+  color: var(--muted);
+  font-size: 13px;
+}
+.setlist-preview-notice > strong { display: block; margin-bottom: 3px; color: var(--gold); }
+.setlist-preview-notice p strong { color: var(--ink); }
+
+.setlist-toolbar, .setlist-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.setlist-toolbar { padding: 20px 0 15px; }
+.setlist-toolbar h1 { font-size: 23px; }
+.setlist-toolbar .button { min-height: 44px; }
+.setlist-selector {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+}
+.setlist-selector .button {
+  min-height: 38px;
+  padding: 0 3px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.setlist-selector .button[aria-pressed="true"] {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: #20353d;
+}
+.setlist-selector .has-banks span::after {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-left: 4px;
+  vertical-align: middle;
+  background: currentColor;
+}
+
+.setlist-editor { margin-top: 18px; border-top: 1px solid var(--line); }
+.setlist-heading { padding: 12px 0; align-items: end; }
+.name-field { width: min(100%, 360px); }
+.slot-count { padding-bottom: 6px; }
+.song-reference {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.song-source {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.song-reference .button { min-height: 38px; }
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+.bank-slot {
+  height: 78px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 7px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.bank-slot.filled { border-color: #586774; }
+.bank-slot .bank-number { width: auto; }
+.bank-slot .slot-bank {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+  min-height: 52px;
+  height: 100%;
+  padding: 3px 7px;
+  text-align: left;
+}
+.slot-bank .slot-bank-copy { display: grid; gap: 2px; min-width: 0; }
+.slot-bank .slot-bank-value { font-variant-numeric: tabular-nums; white-space: normal; }
+.slot-bank .slot-bank-song { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+.slot-bank .slot-bank-song[hidden], #unload-songs[hidden] { display: none; }
+.slot-bank .picker-mark {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border: solid var(--muted);
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.bank-result-count { margin-top: 6px; }
+.bank-results {
+  display: grid;
+  gap: 4px;
+  max-height: min(48dvh, 360px);
+  overflow-y: auto;
+  margin-top: 6px;
+  padding: 2px;
+}
+.bank-results .bank-choice {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px;
+  min-height: 42px;
+  align-items: center;
+  text-align: left;
+  white-space: normal;
+}
+.bank-choice .choice-bank { font-variant-numeric: tabular-nums; }
+.bank-choice .choice-name { overflow-wrap: anywhere; color: var(--muted); }
+.bank-choice[aria-current="true"] { border-color: var(--cyan); }
+.setlist-status { min-height: 38px; padding: 8px 0; color: var(--muted); font-size: 13px; }
+.setlist-status.error { color: var(--red); }
+.setlist-footer {
+  display: grid;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding: 14px 0 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 740px) {
+  .slot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .setlist-selector { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .setlist-selector .button { min-height: 44px; }
+  .slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .song-reference .button { min-height: 44px; }
+}

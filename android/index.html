@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>StajPilot for Android | Stage 2 PILOT Editing</title>
+  <title>StajPilot for Android | USB MIDI &amp; Wi-Fi</title>
   <meta name="description" content="StajPilot on Google Play: STAJ performance control, PILOT editing, Song Mode and Custom Tuner for KEMPER PROFILER Player, Stage, Head and Rack.">
   <meta property="og:title" content="StajPilot for Android">
-  <meta property="og:description" content="StajPilot Stage 2: STAJ for performance, PILOT for editing on Android phones and tablets. Launch special: US$29.99.">
+  <meta property="og:description" content="Connect your Android phone or tablet to a KEMPER PROFILER over USB MIDI or Wi-Fi.">
   <meta property="og:image" content="https://stajd.github.io/stajpilot/assets/images/wifi-staj-2-0-7.png">
   <meta property="og:url" content="https://stajd.github.io/stajpilot/android/">
   <meta property="og:type" content="website">
@@ -14,22 +14,27 @@
   <link rel="stylesheet" href="../assets/styles.css">
   <link rel="stylesheet" href="./android.css?v=wifi-20261126">
   <link rel="stylesheet" href="../assets/stage2.css">
-  <link rel="stylesheet" href="../assets/quick-connect.css?v=20261105">
+  <link rel="stylesheet" href="../assets/quick-connect.css?v=20261202">
 </head>
 <body class="android-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><div class="header-inner">
     <a class="brand" href="../index.html" aria-label="StajPilot home"><img src="../assets/images/stajpilot-wordmark.png" width="458" height="108" alt="StajPilot"></a>
-    <nav class="site-nav" aria-label="Primary"><a href="../index.html">Home</a><a href="../ios/index.html">iPhone &amp; iPad</a><a href="./index.html" aria-current="page">Android</a><a href="../editor/index.html">Song Editor</a><a href="../support/index.html">Support</a><a href="../privacy/index.html">Privacy</a></nav>
+    <nav class="site-nav" aria-label="Primary"><a href="../index.html">Home</a><a href="../ios/index.html">iPhone &amp; iPad</a><a href="./index.html" aria-current="page">Android</a><a href="../manual/index.html">Manual</a></nav>
   </div></header>
   <main id="main">
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">Android / Phones &amp; tablets</p>
       <h1 id="page-title">StajPilot for Android</h1>
       <p class="intro-copy"><strong>STAJ for performance. PILOT for editing.</strong> A display, MIDI controller, and editor for KEMPER PROFILER Player, Stage, Head (Toaster), and Rack, including MK1 and MK2 modes.</p>
-      <div class="intro-actions"><a class="action-link" href="https://play.google.com/store/apps/details?id=com.stajpilot.mobile">Get StajPilot on Google Play <span aria-hidden="true">&rarr;</span></a><a class="quiet-link quick-connect-link" href="#quick-connect">Quick Connection Guide <span aria-hidden="true">&darr;</span></a><a class="quiet-link" href="https://youtu.be/7rOxPo0fHQs">Watch Wi-Fi PILOT mode <span aria-hidden="true">&nearr;</span></a></div>
+      <div class="intro-actions"><a class="action-link" href="https://play.google.com/store/apps/details?id=com.stajpilot.mobile">Get StajPilot on Google Play <span aria-hidden="true">&rarr;</span></a><a class="quiet-link" href="../index.html#updates">What's New</a></div>
+      <nav class="connection-switcher" aria-label="Android connection guides">
+        <a href="#quick-connect">USB MIDI</a>
+        <a href="#wifi">Wi-Fi</a>
+      </nav>
+      <figure class="main-screen"><a href="../assets/images/wifi-staj-2-0-7.png" target="_blank" rel="noopener"><img src="../assets/images/wifi-staj-2-0-7.png" width="2000" height="1200" fetchpriority="high" alt="Wi-Fi STAJ mode with live effects, Fixed FX Morph ranges, Song labels, gain, main volume and five slots"></a><figcaption>Wi-Fi STAJ mode on a connected Android tablet.</figcaption></figure>
       <section class="quick-connect" id="quick-connect" aria-labelledby="quick-connect-title">
-        <div class="quick-connect-heading"><h2 id="quick-connect-title">Quick Connection Guide: USB MIDI</h2><p>For Wi-Fi, first join your KEMPER's Wi-Fi in your device settings, then choose Wi-Fi in StajPilot. <a href="../index.html#update-2-0-7">Read the Wi-Fi connection notice.</a> The three steps below are for USB MIDI.</p></div>
+        <div class="quick-connect-heading"><h2 id="quick-connect-title">USB MIDI</h2><p>PROFILER USB-B or compatible USB-A</p></div>
         <ol class="quick-connect-steps">
           <li><h3><span aria-hidden="true">01</span> Connect over USB</h3><p><strong>USB-B:</strong> Android USB-C &rarr; Kemper USB-B. Use a data cable and a compatible host/OTG adapter if needed. No USB mode change is required.</p><p><strong>USB-A:</strong> Kemper USB-A &rarr; Android. Set Android to <strong>MIDI</strong> as shown below.</p></li>
           <li><h3><span aria-hidden="true">02</span> Set the Kemper MIDI channel</h3><p>In <strong>Rig Manager</strong>, open the PROFILER's MIDI settings. Set <strong>MIDI Global Channel to 1 or Omni</strong>.</p><p>This is required for StajPilot's bidirectional MIDI SysEx communication.</p></li>
@@ -44,31 +49,29 @@
           </ol>
           <p>If the default MIDI option is unavailable or resets, select MIDI manually each time. <strong>USB debugging is not required.</strong></p>
         </div>
-        <p class="quick-connect-more"><a href="#connect">Detailed USB connection guide</a> &middot; <a href="#troubleshooting">Connection troubleshooting</a></p>
+        <p class="quick-connect-more">USB MIDI does not support full bidirectional editing. Some features differ because of limits on the data the PROFILER sends over USB MIDI. Use <strong>STORE on the PROFILER</strong> to keep your rig changes.</p>
+        <p class="quick-connect-more"><a href="#connect">Detailed USB connection guide</a> &middot; <a href="#troubleshooting">USB troubleshooting</a> &middot; <a href="../manual/index.html#usb-sync">What updates over USB MIDI</a></p>
       </section>
-      <p class="access-note"><strong>Stage 2 launch special: US$29.99.</strong> StajPilot is publicly available on Google Play. Stage 2 features require version 2.0.0; update availability depends on review and regional rollout. Local prices may vary.</p>
-      <p class="access-note"><strong>2.0.7 / Wi-Fi PILOT preview.</strong> Bidirectional rig editing, A/B Morph, effect copy and paste, and user presets. Submitted for review; check Google Play for availability.</p>
-      <figure class="main-screen"><a href="../assets/images/wifi-staj-2-0-7.png" target="_blank" rel="noopener"><img src="../assets/images/wifi-staj-2-0-7.png" width="2000" height="1200" fetchpriority="high" alt="Wi-Fi STAJ mode with live effects, Fixed FX Morph ranges, Song labels, gain, main volume and five slots"></a><figcaption>Wi-Fi STAJ mode in 2.0.7, captured from a connected Android tablet.</figcaption></figure>
+      <section class="quick-connect wifi-guide" id="wifi" aria-labelledby="wifi-title">
+        <div class="quick-connect-heading"><h2 id="wifi-title">Wi-Fi</h2><p>Stage 3 features are developed for Wi-Fi first.</p></div>
+        <ol class="quick-connect-steps">
+          <li><h3><span aria-hidden="true">01</span> Join the PROFILER's Wi-Fi</h3><p>Connect to the PROFILER's Wi-Fi in your device settings.</p></li>
+          <li><h3><span aria-hidden="true">02</span> Choose Wi-Fi in StajPilot</h3><p>Read the in-app notice, then choose your PROFILER from the list.</p></li>
+          <li><h3><span aria-hidden="true">03</span> Confirm the connection</h3><p>Check that your rig name and current controls appear in STAJ.</p></li>
+        </ol>
+        <p class="quick-connect-more">Wi-Fi supports two-way updates for supported controls. Hold the yellow rig name in STAJ or PILOT to save your rig.</p>
+        <p class="quick-connect-more"><a href="../index.html#wifi">Wi-Fi feature overview</a> &middot; <a href="../index.html#wifi-notice">Wi-Fi precautions</a></p>
+      </section>
       <ul class="essentials" aria-label="App essentials"><li>Player / Stage / Head / Rack</li><li>STAJ &amp; PILOT modes</li><li>Wi-Fi &amp; USB MIDI</li><li>Chocolate Bluetooth pedal</li><li>No subscription</li></ul>
     </section>
-    <nav class="section-nav" aria-label="On this page"><a href="#quick-connect">Quick Connection Guide</a><a href="#features">Features</a><a href="#download">Get the app</a><a href="#pedals">Chocolate pedal</a><a href="#connect">Detailed connection guide</a><a href="#troubleshooting">Troubleshooting</a></nav>
+    <nav class="section-nav" aria-label="On this page"><a href="#quick-connect">USB MIDI</a><a href="#wifi">Wi-Fi</a><a href="#download">Get the app</a><a href="#pedals">Chocolate pedal</a><a href="#connect">USB cable guide</a><a href="#troubleshooting">USB troubleshooting</a></nav>
 
-    <section class="page-section" id="features" aria-labelledby="features-title">
-      <p class="eyebrow">On stage</p><h2 id="features-title">See your rig. Stay in control.</h2>
-      <div class="feature-columns">
-        <div><h3>Effects, with their actual names</h3><p>See detailed effect names, live on/off states, Effect I-IV assignments, and Player FX1/FX2 badges where supported. Touch a block to control it. Over Wi-Fi, supported Fixed FX states and Morph values update in real time. In USB MIDI mode, Fixed FX states refresh on rig changes; USB MIDI Fixed FX controls are disabled for MK1 and in Browser Mode.</p><h3>Player, Performance &amp; Browser</h3><p>Choose Player, MK1, or MK2 in settings. On supported Profilers, view Performance names and five slots in Performance Mode. Browser Mode uses rig navigation instead of Performance slots. Rig, author and amplifier names, gain, Tap Tempo, and Pedal Morph display keep essential information close at hand.</p></div>
-        <div><h3>Custom tuning, your way</h3><p>Choose the LED needle-style display, with integer or decimal cents, or Strobe, with an optional full-screen view. Custom Tuner provides three renameable profiles with E A D G B E open-string offsets from -15.0 to +15.0 cents in 0.1-cent steps. Custom offsets apply to Needle mode; the Standard note and cents remain visible as a reference.</p><h3>Your own Song Mode</h3><p>Keep custom names for up to 125 songs and five slots per song. Song Mode works with Player banks and Performance slots on larger PROFILER models. Use multilingual names, emoji, and amp images without extra name queries to the Profiler. Browse 25 songs at a time, long-press to edit, or use the <a href="../editor/index.html">web Song Editor</a> with file export/import. Normal app updates retain Song data; deleting the app may remove it.</p></div>
-      </div>
-      <div class="screen-gallery stage2-gallery"><figure><a href="../assets/images/wifi-tuner-led-2-0-7.png" target="_blank" rel="noopener"><img src="../assets/images/wifi-tuner-led-2-0-7.png" width="1280" height="800" loading="lazy" alt="Current full-screen LED tuner showing E and plus 5 cents on a colored LED scale"><span class="sr-only">Open full-size LED tuner image</span></a><figcaption>Current LED tuner in Standard tuning. App-rendered demonstration with a simulated E note at +5 cents.</figcaption></figure><figure><img src="../assets/images/android-song-editor.png" width="1920" height="1080" loading="lazy" alt="StajPilot Song editor with a song name and five slot name and subname entries"><figcaption>Song Mode: names that make sense to you.</figcaption></figure></div>
-      <div class="pilot-intro"><h3>Wi-Fi PILOT: bidirectional rig editing</h3><p>New in 2.0.7: edit Effects, Rig, Input, Fixed FX, Amp, Cabinet, and Output over Wi-Fi, subject to model and Player Level. Work with A/B Morph, copy and paste effects, use available KEMPER presets, and save your own user presets. The existing USB MIDI PILOT mode remains available; its Browser Mode editing restriction is unchanged.</p><figure class="stage2-photo"><a href="../assets/images/wifi-pilot-2-0-7.png" target="_blank" rel="noopener"><img src="../assets/images/wifi-pilot-2-0-7.png" width="2000" height="1200" loading="lazy" alt="Wi-Fi PILOT editing Dual Delay with three rows of controls, A/B Morph endpoints, Copy, Paste and Save Preset"></a><figcaption>Wi-Fi PILOT in 2.0.7, shown on an Android tablet. <a href="https://youtu.be/7rOxPo0fHQs">Watch the Wi-Fi demonstration.</a></figcaption></figure><p class="save-reminder"><strong>Wi-Fi: hold the yellow rig name to save from STAJ or PILOT.</strong></p><p>With USB MIDI, use STORE on the KEMPER itself. Select the correct device and Player Level before editing. Validation is ongoing and some values may differ. <a href="../index.html#before-editing">Read the PILOT editing notes.</a></p></div>
-      <div class="streaming-note"><h3>Wi-Fi and USB MIDI</h3><p>Wi-Fi mode reflects supported parameter and effect-state changes in both directions, including Fixed FX Morph on the STAJ display. <a href="../index.html#update-2-0-7">Read the Wi-Fi precautions and connection notice.</a></p><p>USB MIDI works differently: STAJ uses incoming MIDI, and PILOT combines incoming MIDI, targeted requests, and polling where needed. USB MIDI is not fully bidirectional; avoid changing controls on the Profiler itself while editing in USB MIDI PILOT. Some USB MIDI information refreshes on rig changes.</p></div>
-      <p class="demo-note"><strong>Explore without hardware.</strong> Tap DEMO at the bottom-right of the waiting screen. Demo Mode does not send MIDI commands.</p>
-    </section>
+    <p id="features"><a href="../manual/index.html">Read the feature manual</a> for controls, Song Mode, Setlists, FX Scenes, PILOT editing, and controller mappings.</p>
 
     <section class="page-section" id="download" aria-labelledby="access-title">
       <span id="early-access"></span>
       <p class="eyebrow">Public release / Google Play</p><h2 id="access-title">StajPilot for Android.</h2>
-      <p><strong>Stage 2 launch special: US$29.99.</strong> No tester registration is needed to purchase the public app. Existing purchasers continue to receive updates without buying again. Local prices and version availability may vary.</p>
+      <p>Check Google Play for your local price and available version.</p>
       <a class="action-link" href="https://play.google.com/store/apps/details?id=com.stajpilot.mobile">Get StajPilot on Google Play <span aria-hidden="true">&rarr;</span></a>
       <p class="video-link"><a href="https://youtu.be/7rOxPo0fHQs">Watch the Wi-Fi PILOT demonstration.</a></p>
     </section>
@@ -130,6 +133,6 @@
       <p>Continued updates and support for StajPilot are not guaranteed.</p>
     </section>
   </main>
-  <footer class="site-footer"><div class="footer-inner"><div>StajPilot &copy; 2026</div><div class="footer-links"><a href="../privacy/index.html">Privacy</a><a href="mailto:sk5054@hotmail.com">sk5054@hotmail.com</a></div></div></footer>
+  <footer class="site-footer"><div class="footer-inner"><div>StajPilot &copy; 2026</div><div class="footer-links"><a href="../editor/index.html">Song Editor</a><a href="../support/index.html">Support</a><a href="../privacy/index.html">Privacy</a></div></div></footer>
 </body>
 </html>

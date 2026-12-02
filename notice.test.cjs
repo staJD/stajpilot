@@ -6,7 +6,7 @@ const test = require('node:test');
 const notice = fs.readFileSync(path.join(__dirname, 'compatibility-notice.txt'), 'utf8')
   .trim().split(/\n\s*\n/);
 
-for (const page of ['index.html', 'ios/index.html', 'android/index.html', 'support/index.html']) {
+for (const page of ['index.html', 'ios/index.html', 'android/index.html', 'support/index.html', 'manual/index.html', 'midi/index.html']) {
   test(`${page} preserves the complete compatibility notice`, () => {
     const html = fs.readFileSync(path.join(__dirname, page), 'utf8');
     const legal = html.match(/<(div|section) class="legal"[^>]*>([\s\S]*?)<\/\1>/);
@@ -25,16 +25,27 @@ for (const page of ['index.html', 'ios/index.html', 'android/index.html', 'suppo
   });
 }
 
-test('home update preview includes Wi-Fi precautions and the in-app notice', () => {
+test('home compares connections and sends setup readers to their platform guide', () => {
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  const update = html.match(/<section class="update-notice"[^>]*>([\s\S]*?)<\/section>/);
-  assert.ok(update, 'Missing update preview');
+  const overview = html.match(/<section[^>]*id="connections"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(overview, 'Missing connection overview');
+  for (const [label, target] of [['Wi-Fi', 'wifi'], ['USB MIDI', 'quick-connect']]) {
+    const nav = overview.match(new RegExp(`<nav[^>]*aria-label="${label} guides"[^>]*>([\\s\\S]*?)</nav>`))?.[1];
+    assert.ok(nav, `Missing navigation for ${label}`);
+    for (const platform of ['ios', 'android']) {
+      assert.ok(nav.includes(`href="${platform}/index.html#${target}"`));
+    }
+  }
+  assert.match(overview, /Wi-Fi and USB MIDI support different features/);
+  assert.doesNotMatch(overview, /USB-B|USB-A|adapter|MIDI Global Channel|STORE on the PROFILER|Join your PROFILER/);
+  assert.doesNotMatch(html, /Preparing for release|Stage 2 launch special|Wi-Fi PILOT editing requires 2\.0\.7/);
+});
+
+test('Wi-Fi precautions and the brief operation warning remain available', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const warning = html.match(/<details[^>]*id="wifi-notice"[^>]*>([\s\S]*?)<\/details>/);
+  assert.ok(warning, 'Missing Wi-Fi notice');
   for (const text of [
-    'StajPilot 2.0.7',
-    'Preparing for release',
-    'Wi-Fi PILOT editing with real-time bidirectional updates',
-    'Existing USB MIDI connectivity remains available.',
-    'A/B Morph, effect copy and paste, and user presets.',
     'Do not connect a USB cable to the KEMPER while using Wi-Fi mode.',
     'Connecting multiple devices to the KEMPER over Wi-Fi is not recommended.',
     'Experimental connection. Kemper does not provide official support for this connection.',
@@ -42,8 +53,87 @@ test('home update preview includes Wi-Fi precautions and the in-app notice', () 
     'Hardware stability and compatibility have not been verified.',
     'Please use this connection only if you agree to do so with these limitations in mind.',
   ]) {
-    assert.ok(update[1].includes(text), `Missing announcement text: ${text}`);
+    assert.ok(warning[1].includes(text), `Missing Wi-Fi notice text: ${text}`);
   }
-  assert.doesNotMatch(update[1], /now available|released|within 24 hours|under review/i);
-  assert.ok(html.indexOf('class="update-notice"') < html.indexOf('class="product-photo intro-photo"'));
+  assert.match(html, /class="legal"[^>]*>\s*<p>Wi-Fi is experimental\.[^<]*firmware[^<]*protocol[^<]*stop Wi-Fi operation/);
+  assert.match(html, /id="update-2-0-7"/, 'Old links to the Wi-Fi notice should still work');
+});
+
+test('platform pages separate USB MIDI from Wi-Fi and link to shared release notes', () => {
+  const read = page => fs.readFileSync(path.join(__dirname, page), 'utf8');
+  const home = read('index.html');
+  assert.match(home, /Stage 3 features are developed for Wi-Fi first/);
+  assert.match(home, /Limits on the data the PROFILER sends over USB MIDI/);
+  assert.match(home, /id="updates"/);
+  for (const version of ['3-0-1', '3-0-0']) assert.ok(home.includes(`id="version-${version}"`));
+  for (const [platform, usbPorts] of [
+    ['ios', 'PROFILER USB-B only'],
+    ['android', 'PROFILER USB-B or compatible USB-A'],
+  ]) {
+    const html = read(`${platform}/index.html`);
+    const nav = html.match(/<nav class="connection-switcher"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav);
+    assert.match(nav, /href="#quick-connect">USB MIDI/);
+    assert.match(nav, /href="#wifi">Wi-Fi/);
+    assert.ok(html.includes(usbPorts));
+    assert.match(html, /id="wifi"[\s\S]*?Stage 3 features are developed for Wi-Fi first/);
+    assert.ok(html.includes('../index.html#updates'));
+    assert.doesNotMatch(html, /Submitted for review|Stage 2 launch special/);
+  }
+});
+
+test('the primary navigation finds the manual; the MIDI reference stays under it', () => {
+  const read = page => fs.readFileSync(path.join(__dirname, page), 'utf8');
+  for (const page of ['index.html', 'ios/index.html', 'android/index.html', 'manual/index.html', 'midi/index.html']) {
+    const nav = read(page).match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav);
+    assert.equal([...nav.matchAll(/<a /g)].length, 4);
+    assert.match(nav, />Manual<\/a>/);
+    assert.doesNotMatch(nav, /MIDI specification|Song Editor|Privacy/);
+  }
+  const manual = read('manual/index.html');
+  const toc = manual.match(/<nav class="doc-toc"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(toc);
+  const anchors = [...toc.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+  assert.equal(anchors.length, 11);
+  for (const id of anchors) {
+    const badge = id === 'usb-sync' ? 'doc-tag usb">USB MIDI' : 'doc-tag">Wi-Fi';
+    assert.match(manual, new RegExp(`<section id="${id}">\\s*<h2>[^<]+<span class="${badge}`));
+  }
+  assert.match(toc, /\.\.\/midi\/index\.html/);
+  const midi = read('midi/index.html');
+  assert.match(midi, /class="doc-tag">Wi-Fi only/);
+  assert.match(midi, /it does not forward the raw MIDI/);
+  assert.match(midi, /0&ndash;127 MIDI values/);
+});
+
+test('both USB guides link to a dedicated explanation of USB synchronization', () => {
+  const read = page => fs.readFileSync(path.join(__dirname, page), 'utf8');
+  for (const platform of ['ios', 'android']) {
+    assert.match(read(`${platform}/index.html`), /manual\/index.html#usb-sync/);
+  }
+  const section = read('manual/index.html').match(/<section id="usb-sync">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(section);
+  for (const text of ['not one-way', 'after a rig change', 'does not continuously poll Fixed FX',
+    'does not continuously track knob', 'leaves periodic requests off',
+    'avoid frequent millisecond-interval polling just to make USB MIDI controls appear bidirectional',
+    'optional Morph position display', 'Leave MORPH set to NONE unless you need the live position display.',
+    '<strong>SLOW</strong> (one request every 600 ms)']) assert.ok(section.includes(text));
+});
+
+test('home and manual identify Songs, Setlists and FX Scenes as StajPilot features', () => {
+  const wording = 'Song Mode, Setlists and FX Scenes are StajPilot features, not built-in KEMPER PROFILER functions.';
+  for (const page of ['index.html', 'manual/index.html']) {
+    assert.ok(fs.readFileSync(path.join(__dirname, page), 'utf8').includes(wording));
+  }
+});
+
+test('home and manual link to the editor preview with the app version requirement', () => {
+  const read = page => fs.readFileSync(path.join(__dirname, page), 'utf8');
+  assert.match(read('index.html'), /href="setlist-editor\/index.html">Setlist Editor preview/);
+  assert.match(read('manual/index.html'), /href="\.\.\/setlist-editor\/index.html"/);
+  const editor = read('setlist-editor/index.html');
+  assert.match(editor, /id="preview-title">Coming soon/);
+  assert.match(editor, /StajPilot 3\.0\.2 or later/);
+  assert.ok(editor.indexOf('id="preview-title"') < editor.indexOf('id="book-title"'));
 });

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StajPilot MIDI Specification | Wi-Fi</title>
+  <meta name="description" content="StajPilot's app MIDI Program Change and Control Change assignments for the Wi-Fi connection.">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/manual.css">
+</head>
+<body class="doc-page">
+  <header class="site-header"><div class="header-inner">
+    <a class="wordmark" href="../index.html" aria-label="StajPilot Home">Staj<span class="pilot">Pilot</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Home</a><a href="../ios/index.html">iPhone &amp; iPad</a><a href="../android/index.html">Android</a><a href="../manual/index.html">Manual</a>
+    </nav>
+  </div></header>
+  <main>
+    <div class="doc-intro">
+      <p><a href="../manual/index.html#controllers">&larr; Manual / External controllers</a></p>
+      <h1>StajPilot MIDI Specification</h1>
+      <p><span class="doc-tag">Wi-Fi only</span></p>
+      <p>These are StajPilot app commands, not the KEMPER MIDI specification. Connect the supported Bluetooth MIDI pedal to StajPilot. The app consumes these messages and controls the PROFILER over Wi-Fi; it does not forward the raw MIDI. This page does not define USB MIDI behavior.</p>
+    </div>
+    <div class="doc-grid">
+      <nav class="doc-toc" aria-label="MIDI specification contents">
+        <h2>Contents</h2>
+        <a href="#channel">Channel &amp; numbering</a>
+        <a href="#pc">Program Change</a>
+        <a href="#effects">FX Control Change</a>
+        <a href="#performance-controls">Morph, tempo &amp; tuner</a>
+      </nav>
+      <div class="doc-content">
+        <section id="channel">
+          <h2>Channel &amp; numbering</h2>
+          <p>Match the controller's MIDI channel to <strong>APP MIDI CH</strong> in StajPilot (channel 2 by default, selectable from 2 to 16).</p>
+          <p>PC and CC numbers below are actual <strong>0&ndash;127 MIDI values</strong>. If your pedal editor labels programs 1&ndash;128, its display shows one higher: StajPilot PC 71 is program 72 in that editor. Do not offset CC numbers or values.</p>
+        </section>
+        <section id="pc">
+          <h2>Program Change (PC)</h2>
+          <table class="doc-table">
+            <thead><tr><th scope="col">PC</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>60&ndash;63</code></th><td>Recall Scene 1&ndash;4 in the current rig slot. Requires an enabled scene and a supported bank/slot.</td></tr>
+              <tr><th scope="row"><code>70</code></th><td>Previous bank or Song. In Setlist Mode, go to the previous usable position.</td></tr>
+              <tr><th scope="row"><code>71&ndash;75</code></th><td>Select Slot 1&ndash;5. Sending the current slot again triggers Morph.</td></tr>
+              <tr><th scope="row"><code>76</code></th><td>Next bank or Song. In Setlist Mode, go to the next usable position.</td></tr>
+              <tr><th scope="row"><code>77</code></th><td>Previous slot, following PILOT swipe and Cross-Bank rules.</td></tr>
+              <tr><th scope="row"><code>78</code></th><td>Next slot, following PILOT swipe and Cross-Bank rules.</td></tr>
+            </tbody>
+          </table>
+          <p>Browser Mode ignores scene recall and numbered slot commands. PC 77/78 step between Browser rigs instead. Use the app's navigation to stay in the current setlist order.</p>
+        </section>
+        <section id="effects">
+          <h2>FX Control Change (CC)</h2>
+          <p>For the commands below, <code>0</code> turns the block off, <code>1</code> turns it on, and <code>2</code> toggles it. Unsupported blocks and other values are ignored.</p>
+          <table class="doc-table">
+            <thead><tr><th scope="col">Rig FX CC</th><th scope="col">Block</th><th scope="col">Fixed FX CC</th><th scope="col">Block</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>60</code></th><td>A</td><td><code>70</code></td><td>PRE &middot; TRANS</td></tr>
+              <tr><th scope="row"><code>61</code></th><td>B</td><td><code>71</code></td><td>PRE &middot; NGATE</td></tr>
+              <tr><th scope="row"><code>62</code></th><td>C</td><td><code>72</code></td><td>PRE &middot; COMP</td></tr>
+              <tr><th scope="row"><code>63</code></th><td>D</td><td><code>73</code></td><td>PRE &middot; BOOST</td></tr>
+              <tr><th scope="row"><code>64</code></th><td>X</td><td><code>74</code></td><td>PRE &middot; WWAH</td></tr>
+              <tr><th scope="row"><code>65</code></th><td>MOD</td><td><code>75</code></td><td>PRE &middot; PUCHR</td></tr>
+              <tr><th scope="row"><code>66</code></th><td>DLY</td><td><code>76</code></td><td>POST &middot; ARCHR</td></tr>
+              <tr><th scope="row"><code>67</code></th><td>REV</td><td><code>77</code></td><td>POST &middot; DBTRK</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="performance-controls">
+          <h2>Morph, tempo &amp; tuner</h2>
+          <table class="doc-table">
+            <thead><tr><th scope="col">CC</th><th scope="col">Action</th><th scope="col">Values</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>80</code></th><td>Morph</td><td><code>0</code> = Base (A) immediately; <code>1</code> = Morph (B) immediately; <code>2</code> = trigger Morph with the rig's rise/fall time.</td></tr>
+              <tr><th scope="row"><code>81</code></th><td>Tap Tempo</td><td><code>1</code> = one tap. A release value of <code>0</code> does not send a second tap.</td></tr>
+              <tr><th scope="row"><code>82</code></th><td>Tuner</td><td><code>0</code> = off; <code>1</code> = on; <code>2</code> = toggle.</td></tr>
+            </tbody>
+          </table>
+          <p>Commands require an active Wi-Fi session. While loading, navigating, or editing a scene or setlist, some commands may be ignored rather than queued. <a href="../manual/index.html#controllers">Back to the controller setup</a>.</p>
+        </section>
+      </div>
+    </div>
+    <div class="legal">
+      <p>StajPilot is an independent third-party application and is not affiliated with or endorsed by Kemper GmbH.</p>
+      <p>Compatibility and proper operation with KEMPER PROFILER devices are not guaranteed.</p>
+      <p>Changes to device hardware, firmware, communication protocols, or operating systems may affect, limit, or discontinue some or all functionality.</p>
+      <p>Test your full setup before using it at an important event.</p>
+      <p>Continued updates and support for StajPilot are not guaranteed.</p>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>StajPilot &copy; 2026</span><div class="footer-links">
+    <a href="../manual/index.html">Manual</a><a href="../support/index.html">Support</a><a href="../privacy/index.html">Privacy</a>
+  </div></div></footer>
+</body>
+</html>
