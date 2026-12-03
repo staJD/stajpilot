@@ -82,15 +82,35 @@ test('platform pages separate USB MIDI from Wi-Fi and link to shared release not
   }
 });
 
-test('the primary navigation finds the manual; the MIDI reference stays under it', () => {
-  const read = page => fs.readFileSync(path.join(__dirname, page), 'utf8');
-  for (const page of ['index.html', 'ios/index.html', 'android/index.html', 'manual/index.html', 'midi/index.html']) {
-    const nav = read(page).match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-    assert.ok(nav);
-    assert.equal([...nav.matchAll(/<a /g)].length, 4);
-    assert.match(nav, />Manual<\/a>/);
-    assert.doesNotMatch(nav, /MIDI specification|Song Editor|Privacy/);
+test('primary navigation keeps the two editors together on every page', () => {
+  const destinations = [
+    ['Home', 'index.html'],
+    ['iPhone &amp; iPad', 'ios/index.html'],
+    ['Android', 'android/index.html'],
+    ['Manual', 'manual/index.html'],
+    ['Song Editor', 'editor/index.html'],
+    ['Setlist Editor', 'setlist-editor/index.html'],
+  ];
+  for (const page of [
+    ...destinations.map(([, target]) => target),
+    'midi/index.html', 'support/index.html', 'privacy/index.html',
+  ]) {
+    const html = fs.readFileSync(path.join(__dirname, page), 'utf8');
+    const nav = html.match(/<nav class="site-nav" aria-label="Primary">([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav, page);
+    const links = [...nav.matchAll(/<a href="([^"]+)"([^>]*)>([^<]+)<\/a>/g)];
+    assert.deepEqual(links.slice(0, 6).map(link => link[3]), destinations.map(([label]) => label));
+    for (const [index, [, target]] of destinations.entries()) {
+      const [, href, attributes] = links[index];
+      assert.equal(path.normalize(path.join(path.dirname(page), href)), target, page);
+      assert.equal(attributes.includes('aria-current="page"'), page === target, page);
+    }
+    assert.doesNotMatch(nav, /MIDI specification/);
   }
+});
+
+test('the MIDI reference stays under the manual', () => {
+  const read = page => fs.readFileSync(path.join(__dirname, page), 'utf8');
   const manual = read('manual/index.html');
   const toc = manual.match(/<nav class="doc-toc"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(toc);
