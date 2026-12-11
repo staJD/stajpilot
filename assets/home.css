@@ -20,6 +20,7 @@
 .home-page .release-history h3 { margin: 0 0 6px; }
 .home-page .release-history h3 span { color: var(--ink-dim); font-size: 14px; font-weight: 550; margin-inline-start: 8px; }
 .home-page .release-history p { margin: 0; color: #c7cbd2; }
+.home-page .release-history p + p { margin-top: 8px; }
 .home-page .wifi-precautions { margin: 14px 0; padding-left: 22px; }
 .home-page .wifi-precautions li { margin-bottom: 14px; }
 .home-page .wifi-consent p { margin: 0 0 10px; color: #c7cbd2; }

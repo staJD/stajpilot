@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StajPilot User Manual</title>
-  <meta name="description" content="StajPilot user manual: live controls, Song Mode, Setlists, FX Scenes, PILOT editing, Morph, tuner and external controllers.">
+  <meta name="description" content="StajPilot user manual: live controls, Wi-Fi Looper, Song Mode, Setlists, FX Scenes, PILOT editing, Morph, tuner and external controllers.">
   <link rel="stylesheet" href="../assets/styles.css">
   <link rel="stylesheet" href="../assets/manual.css">
 </head>
@@ -21,7 +21,7 @@
     <div class="doc-intro">
       <p class="eyebrow">STAJ / SONG / PILOT</p>
       <h1>StajPilot User Manual</h1>
-      <p class="lede">Controls, settings and live workflows through version 3.0.1.</p>
+      <p class="lede">Controls, settings and live workflows through version 3.0.3.</p>
       <p>Each feature is marked <span class="doc-tag">Wi-Fi</span> or <span class="doc-tag usb">USB MIDI</span>. Stage 3 is developed for Wi-Fi first. Some features or behavior differ on USB MIDI because of limits on the data the PROFILER sends.</p>
     </div>
     <div class="doc-grid">
@@ -29,6 +29,7 @@
         <h2>Contents</h2>
         <a href="#getting-started">Getting started</a>
         <a href="#staj">STAJ live controls</a>
+        <a href="#looper">Wi-Fi Looper</a>
         <a href="#usb-sync">USB MIDI synchronization</a>
         <a href="#songs">Song Mode</a>
         <a href="#setlists">Setlists</a>
@@ -61,6 +62,26 @@
             <li><strong>Wi-Fi shortcut:</strong> Hold an FX block to open that block in PILOT without also toggling it. Fixed FX PRE and POST open their own sections.</li>
           </ul>
         </section>
+        <section id="looper">
+          <h2>Looper <span class="doc-tag">Wi-Fi</span></h2>
+          <p>Since 3.0.3, STAJ can control the KEMPER PROFILER's built-in Looper over Wi-Fi. Select the matching device profile in <strong>SETTING</strong>. The panel is offered for MK1, MK2 and Player Level 3 profiles. It is not available over USB MIDI. The loop is recorded on the PROFILER, not on your phone or tablet.</p>
+          <p>In STAJ, tap the <strong>repeat icon</strong> beside the rig name to open the panel. Tap it again to close the panel without stopping the loop.</p>
+          <figure class="doc-photo"><a href="../assets/images/manual-looper.jpg"><img src="../assets/images/manual-looper.jpg" width="1600" height="960" loading="lazy" alt="Looper panel in STAJ on a PROFILER Player, with playback active and a green position bar"></a><figcaption>The Looper panel and live position bar in STAJ on a Player Level 3.</figcaption></figure>
+          <table class="doc-table">
+            <thead><tr><th scope="col">Control</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">REC / PLAY / DUB</th><td>Start recording from EMPTY. Press again to finish the first recording and start playback. Press again during playback to start overdubbing, or during overdubbing to return to playback.</td></tr>
+              <tr><th scope="row">STOP</th><td>Tap to stop without erasing. Hold STOP for one second to erase the current loop. The trash icon and <strong>1s</strong> marking identify the erase gesture.</td></tr>
+              <tr><th scope="row">TRIGGER</th><td>Retrigger playback from the start. From STOPPED, hold to play and release to stop. This is a press-and-release control, not a toggle.</td></tr>
+              <tr><th scope="row">REVERSE</th><td>Switch the loop's playback direction.</td></tr>
+              <tr><th scope="row">SPEED</th><td>Switch between normal and half speed.</td></tr>
+            </tbody>
+          </table>
+          <h3>State and live position</h3>
+          <p>The panel follows Looper state changes reported by the PROFILER, including changes from the hardware or a MIDI controller connected directly to it. The live bar and percentage show position values reported by a supported Player Level 3; they are not a timer or a duration estimate. If no position is being reported, the bar stays unfilled and the percentage is hidden, even if the panel shows PLAY or OVERDUB.</p>
+          <p class="doc-warning"><strong>Use one open Looper panel at a time.</strong> If playback works but position is missing, close the Looper panel on any other connected device. The app can still show transport state without a live position.</p>
+          <p>For hands-free control, connect your Bluetooth MIDI pedal to <strong>StajPilot</strong> and use the <a href="../midi/index.html#looper-midi">StajPilot Looper CC assignments</a>. A pedal connected directly to the PROFILER uses KEMPER's own MIDI commands instead.</p>
+        </section>
         <section id="usb-sync">
           <h2>USB MIDI synchronization <span class="doc-tag usb">USB MIDI</span></h2>
           <p><strong>USB MIDI is not one-way, but it is not fully synchronized.</strong> StajPilot can send commands and receive supported MIDI messages and replies. A change made on the PROFILER or in Rig Manager may not appear immediately in StajPilot, even when the app can control that function.</p>
@@ -90,15 +111,15 @@
         </section>
         <section id="setlists">
           <h2>Setlists <span class="doc-tag">Wi-Fi</span></h2>
-          <p>A StajPilot Setlist puts existing Song banks in a show order without changing the banks or creating a setlist on the PROFILER. In this version you can keep <strong>10 lists of 20 positions</strong>. Empty slots and repeated banks are allowed.</p>
+          <p>A StajPilot Setlist puts existing Song banks in a show order without changing the banks or creating a setlist on the PROFILER. Since 3.0.2 you can keep <strong>20 lists of 20 positions</strong>. Empty slots and repeated banks are allowed.</p>
           <ol>
             <li>Turn on <strong>SETLIST MODE</strong> in SETTING. Open the list with the Song button; when a list position is shown in STAJ, its button opens the list too.</li>
-            <li>Select a list using <strong>01&ndash;10</strong>. Tap the name or pencil to rename it. Hold a position to assign a bank; <strong>CLEAR SLOT</strong> removes only that assignment.</li>
+            <li>Select a list using <strong>01&ndash;20</strong>. Tap the name or pencil to rename it. Hold a position to assign a bank; <strong>CLEAR SLOT</strong> removes only that assignment.</li>
             <li>Tap an assigned position to load it. Use <strong>REORDER</strong> to drag positions into a different order, then <strong>DONE</strong>. The clear-all control in the list header clears only the selected list's positions after confirmation.</li>
           </ol>
           <p><strong>S2 1</strong> means Setlist 2, position 1. Previous/next Song skips empty and unavailable positions. To keep the setlist in order, navigate in StajPilot or use a controller connected to the app; the PROFILER's own bank switches do not follow the app's setlist.</p>
-          <p><a href="../setlist-editor/index.html">Open the web Setlist Editor preview</a>. App import and export are coming with StajPilot 3.0.2; earlier versions cannot use <code>.stajset</code> files.</p>
-          <figure class="doc-photo"><a href="../assets/images/manual-setlist.jpg"><img src="../assets/images/manual-setlist.jpg" width="1280" height="800" loading="lazy" alt="Setlist selection screen with ten lists and twenty positions"></a><figcaption>Selected list, bank assignments, and REORDER.</figcaption></figure>
+          <p><strong>EXPORT</strong> saves all lists in a single <code>.stajset</code> file. Edit it in the <a href="../setlist-editor/index.html">web Setlist Editor</a>, then use <strong>IMPORT</strong> to replace the app's setlists after confirmation. The editor works with bank numbers alone; you can optionally load a Song backup to see Song names. Importing a setlist file does not change your Songs or PROFILER rigs.</p>
+          <figure class="doc-photo"><a href="../assets/images/manual-setlist.jpg"><img src="../assets/images/manual-setlist.jpg" width="1280" height="800" loading="lazy" alt="Selected setlist showing a grid of twenty positions and the Reorder control"></a><figcaption>Bank assignments and REORDER in an earlier version of the Setlist screen.</figcaption></figure>
         </section>
         <section id="scenes">
           <h2>FX Scenes <span class="doc-tag">Wi-Fi</span></h2>
@@ -143,7 +164,7 @@
         <section id="controllers">
           <h2>External controllers <span class="doc-tag">Wi-Fi</span> <span class="doc-tag usb">USB MIDI</span></h2>
           <h3>Bluetooth MIDI pedals</h3>
-          <p>Connect a supported pedal such as M-VAVE Chocolate to StajPilot, not to the PROFILER's Wi-Fi. Use <strong>APP MIDI CH</strong> for app commands. For Wi-Fi Setlists, FX Scenes, navigation, and effect control, use the <a href="../midi/index.html">StajPilot Wi-Fi MIDI specification</a>. These mappings are not a USB MIDI specification. Follow your platform guide for pedal setup with USB MIDI.</p>
+          <p>Connect a supported Bluetooth MIDI pedal such as M-VAVE Chocolate to StajPilot. Version 3.0.3 also recognizes Hotone Pulze Control (EC-2) and NEXFOOT during Bluetooth MIDI discovery. Match the controller's MIDI channel to <strong>APP MIDI CH</strong>. For Wi-Fi Setlists, FX Scenes, navigation, effect control and Looper, use the <a href="../midi/index.html">StajPilot Wi-Fi MIDI specification</a>. These mappings are not a USB MIDI specification. Follow your platform guide for pedal setup with USB MIDI.</p>
           <h3>Keyboard and gamepad <span class="doc-tag">Wi-Fi</span></h3>
           <ol>
             <li>Put an 8BitDo Micro in <strong>keyboard mode</strong> and pair it in your phone or tablet's Bluetooth settings.</li>

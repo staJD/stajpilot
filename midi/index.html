@@ -31,6 +31,7 @@
         <a href="#pc">Program Change</a>
         <a href="#effects">FX Control Change</a>
         <a href="#performance-controls">Morph, tempo &amp; tuner</a>
+        <a href="#looper-midi">Looper control</a>
       </nav>
       <div class="doc-content">
         <section id="channel">
@@ -81,6 +82,24 @@
             </tbody>
           </table>
           <p>Commands require an active Wi-Fi session. While loading, navigating, or editing a scene or setlist, some commands may be ignored rather than queued. <a href="../manual/index.html#controllers">Back to the controller setup</a>.</p>
+        </section>
+        <section id="looper-midi">
+          <h2>Looper control <span class="doc-tag">Wi-Fi</span></h2>
+          <p>Requires StajPilot 3.0.3 or later, a compatible PROFILER and an active Wi-Fi connection. Send these CCs from a Bluetooth MIDI pedal connected to StajPilot on <strong>APP MIDI CH</strong>. They are not the CC assignments for a pedal connected directly to the PROFILER.</p>
+          <table class="doc-table">
+            <thead><tr><th scope="col">CC</th><th scope="col">Action</th><th scope="col">Values</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>102</code></th><td>REC / PLAY / DUB</td><td><code>1</code> = press.</td></tr>
+              <tr><th scope="row"><code>103</code></th><td>Stop</td><td><code>1</code> = stop without erasing.</td></tr>
+              <tr><th scope="row"><code>104</code></th><td>Trigger</td><td><code>1</code> = press; <code>0</code> = release. Send one message for each edge, not a stream of repeated values.</td></tr>
+              <tr><th scope="row"><code>105</code></th><td>Reverse</td><td><code>1</code> = switch playback direction.</td></tr>
+              <tr><th scope="row"><code>106</code></th><td>Speed</td><td><code>1</code> = switch between normal and half speed.</td></tr>
+              <tr><th scope="row"><code>107</code></th><td>Erase loop</td><td><code>1</code> = erase a known, non-empty loop. Assign a deliberate gesture such as a long press on the pedal.</td></tr>
+              <tr><th scope="row"><code>108</code></th><td>StajPilot Looper panel</td><td><code>0</code> = close; <code>1</code> = open; <code>2</code> = toggle. This does not start or stop playback.</td></tr>
+            </tbody>
+          </table>
+          <p>For one-shot controls, send value <code>1</code>, not <code>127</code>. Only Trigger needs a release message. On a Chocolate pedal, use its <strong>Press down / release</strong> mode for Trigger. For example, another switch can use <strong>Step short or step long</strong> with <code>CC 105 = 1</code> for Reverse and <code>CC 108 = 2</code> for the panel.</p>
+          <p><a href="../manual/index.html#looper">Open the Looper manual &rarr;</a></p>
         </section>
       </div>
     </div>

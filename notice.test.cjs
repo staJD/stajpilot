@@ -65,7 +65,7 @@ test('platform pages separate USB MIDI from Wi-Fi and link to shared release not
   assert.match(home, /Stage 3 features are developed for Wi-Fi first/);
   assert.match(home, /Limits on the data the PROFILER sends over USB MIDI/);
   assert.match(home, /id="updates"/);
-  for (const version of ['3-0-1', '3-0-0']) assert.ok(home.includes(`id="version-${version}"`));
+  for (const version of ['3-0-3', '3-0-2', '3-0-1', '3-0-0']) assert.ok(home.includes(`id="version-${version}"`));
   for (const [platform, usbPorts] of [
     ['ios', 'PROFILER USB-B only'],
     ['android', 'PROFILER USB-B or compatible USB-A'],
@@ -115,7 +115,7 @@ test('the MIDI reference stays under the manual', () => {
   const toc = manual.match(/<nav class="doc-toc"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(toc);
   const anchors = [...toc.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
-  assert.equal(anchors.length, 11);
+  assert.equal(anchors.length, 12);
   for (const id of anchors) {
     const badge = id === 'usb-sync' ? 'doc-tag usb">USB MIDI' : 'doc-tag">Wi-Fi';
     assert.match(manual, new RegExp(`<section id="${id}">\\s*<h2>[^<]+<span class="${badge}`));
@@ -148,12 +148,37 @@ test('home and manual identify Songs, Setlists and FX Scenes as StajPilot featur
   }
 });
 
-test('home and manual link to the editor preview with the app version requirement', () => {
+test('home and manual link to the Setlist Editor with the app version requirement', () => {
   const read = page => fs.readFileSync(path.join(__dirname, page), 'utf8');
-  assert.match(read('index.html'), /href="setlist-editor\/index.html">Setlist Editor preview/);
-  assert.match(read('manual/index.html'), /href="\.\.\/setlist-editor\/index.html"/);
+  assert.match(read('index.html'), /href="setlist-editor\/index.html">Open Setlist Editor/);
+  const manual = read('manual/index.html');
+  assert.match(manual, /href="\.\.\/setlist-editor\/index.html"/);
+  assert.match(manual, /20 lists of 20 positions/);
   const editor = read('setlist-editor/index.html');
-  assert.match(editor, /id="preview-title">Coming soon/);
+  assert.match(editor, /id="preview-title">App compatibility/);
   assert.match(editor, /StajPilot 3\.0\.2 or later/);
   assert.ok(editor.indexOf('id="preview-title"') < editor.indexOf('id="book-title"'));
+});
+
+test('Looper release notes, manual and MIDI reference agree on the Wi-Fi workflow', () => {
+  const read = page => fs.readFileSync(path.join(__dirname, page), 'utf8');
+  const release = read('index.html').match(/<article id="version-3-0-3">([\s\S]*?)<\/article>/)?.[1];
+  assert.ok(release);
+  assert.ok(release.includes('href="manual/index.html#looper"'));
+  assert.ok(release.includes('href="midi/index.html#looper-midi"'));
+  const manual = read('manual/index.html').match(/<section id="looper">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(manual);
+  assert.match(manual, /Not available over USB MIDI/i);
+  assert.match(manual, /Use one open Looper panel at a time/);
+  assert.match(manual, /href="\.\.\/midi\/index.html#looper-midi"/);
+  assert.ok(fs.statSync(path.join(__dirname, 'assets/images/manual-looper.jpg')).size > 0);
+  const midi = read('midi/index.html').match(/<section id="looper-midi">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(midi);
+  const rows = [...midi.matchAll(/<tr><th scope="row"><code>(\d+)<\/code><\/th><td>([^<]+)<\/td><td>(.*?)<\/td><\/tr>/g)];
+  assert.deepEqual(rows.map(([, cc, action]) => [Number(cc), action]), [
+    [102, 'REC / PLAY / DUB'], [103, 'Stop'], [104, 'Trigger'], [105, 'Reverse'],
+    [106, 'Speed'], [107, 'Erase loop'], [108, 'StajPilot Looper panel'],
+  ]);
+  assert.match(rows[2][3], /<code>1<\/code> = press; <code>0<\/code> = release/);
+  assert.match(rows[6][3], /<code>0<\/code> = close; <code>1<\/code> = open; <code>2<\/code> = toggle/);
 });
