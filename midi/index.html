@@ -31,6 +31,7 @@
         <a href="#pc">Program Change</a>
         <a href="#effects">FX Control Change</a>
         <a href="#performance-controls">Morph, tempo &amp; tuner</a>
+        <a href="#rotary-midi">Rotary encoders</a>
         <a href="#looper-midi">Looper control</a>
       </nav>
       <div class="doc-content">
@@ -82,6 +83,27 @@
             </tbody>
           </table>
           <p>Commands require an active Wi-Fi session. While loading, navigating, or editing a scene or setlist, some commands may be ignored rather than queued. <a href="../manual/index.html#controllers">Back to the controller setup</a>.</p>
+        </section>
+        <section id="rotary-midi">
+          <h2>Rotary encoders <span class="doc-tag">Wi-Fi</span></h2>
+          <p>Requires StajPilot 3.0.4 or later and an active Wi-Fi connection to the PROFILER. Pair the controller with StajPilot over Bluetooth MIDI and use the channel set in <strong>APP MIDI CH</strong>.</p>
+          <table class="doc-table">
+            <thead><tr><th scope="col">CC</th><th scope="col">Value</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>90&ndash;94</code></th><td><code>0</code></td><td>Decrease one step.</td></tr>
+              <tr><th scope="row"><code>90&ndash;94</code></th><td><code>1&ndash;127</code></td><td>Increase one step.</td></tr>
+            </tbody>
+          </table>
+          <p>These inputs use the NEXFOOT relative value convention. Each MIDI message moves one step. The value sets the direction, and StajPilot's sensitivity setting determines the step size.</p>
+          <h3>Set up a LIVTRA NEXFOOT</h3>
+          <ol>
+            <li>In the NEXFOOT editor, set each knob's <strong>Turn</strong> message to <strong>Control Change</strong> in <strong>Relative</strong> mode, with <strong>Min 0</strong> and <strong>Max 127</strong>.</li>
+            <li>Use CC 90&ndash;93 for the four knobs, for example, and match <strong>APP MIDI CH</strong> (channel 2 by default). CC 94 is available for another compatible input.</li>
+            <li>In StajPilot, open <strong>ROTARY</strong> from <strong>SETTING</strong>. Assign an action and sensitivity for each CC you use, then save.</li>
+          </ol>
+          <p><strong>STAJ</strong> supports Morph, Gain, Rig Volume and Master Volume. In <strong>PILOT</strong>, use <strong>PILOT Selected Knob</strong> and select an editable control before turning the encoder.</p>
+          <p>With fresh settings, CC 90 is assigned to Morph, CC 91&ndash;94 are set to <strong>No action</strong>, and all inputs use <strong>ACCEL</strong>. Choose ACCEL for a step size that grows from 0.5% to 5% as you turn faster, or choose a fixed step of 0.5%, 1%, 2%, 3%, 5% or 10%. Switches and lists move one option per message.</p>
+          <p><a href="https://www.youtube.com/watch?v=DqRST5FCSSw">Watch the NEXFOOT setup walkthrough</a></p>
         </section>
         <section id="looper-midi">
           <h2>Looper control <span class="doc-tag">Wi-Fi</span></h2>
