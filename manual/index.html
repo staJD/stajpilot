@@ -6,7 +6,7 @@
   <title>StajPilot User Manual</title>
   <meta name="description" content="StajPilot user manual: live controls, Wi-Fi Looper, Song Mode, Setlists, FX Scenes, PILOT editing, Morph, tuner and external controllers.">
   <link rel="stylesheet" href="../assets/styles.css">
-  <link rel="stylesheet" href="../assets/manual.css">
+  <link rel="stylesheet" href="../assets/manual.css?v=3-0-4">
 </head>
 <body class="doc-page">
   <header class="site-header"><div class="header-inner">
@@ -66,17 +66,21 @@
           <h2>Looper <span class="doc-tag">Wi-Fi</span></h2>
           <p>Since 3.0.3, STAJ can control the KEMPER PROFILER's built-in Looper over Wi-Fi. Select the matching device profile in <strong>SETTING</strong>. The panel is offered for MK1, MK2 and Player Level 3 profiles. It is not available over USB MIDI. The loop is recorded on the PROFILER, not on your phone or tablet.</p>
           <p>In STAJ, tap the <strong>repeat icon</strong> beside the rig name to open the panel. Tap it again to close the panel without stopping the loop.</p>
-          <figure class="doc-photo"><a href="../assets/images/manual-looper.jpg"><img src="../assets/images/manual-looper.jpg" width="1600" height="960" loading="lazy" alt="Looper panel in STAJ on a PROFILER Player, with playback active and a green position bar"></a><figcaption>The Looper panel and live position bar in STAJ on a Player Level 3.</figcaption></figure>
+          <figure class="doc-photo"><a href="../assets/images/manual-looper-3-0-4.png"><img src="../assets/images/manual-looper-3-0-4.png" width="1980" height="576" loading="lazy" alt="StajPilot 3.0.4 Looper, stopped, with 2 in the trash icon and UNDO / REDO on the right"></a><figcaption>After two taps on STOP, the counter shows 2. Wait for 0 to keep the loop, or tap once more within the five-second window to erase it.</figcaption></figure>
           <table class="doc-table">
             <thead><tr><th scope="col">Control</th><th scope="col">Action</th></tr></thead>
             <tbody>
               <tr><th scope="row">REC / PLAY / DUB</th><td>Start recording from EMPTY. Press again to finish the first recording and start playback. Press again during playback to start overdubbing, or during overdubbing to return to playback.</td></tr>
-              <tr><th scope="row">STOP</th><td>Tap to stop without erasing. Hold STOP for one second to erase the current loop. The trash icon and <strong>1s</strong> marking identify the erase gesture.</td></tr>
+              <tr><th scope="row">STOP</th><td>The first tap stops playback immediately. It also counts as the first of three taps.</td></tr>
+              <tr><th scope="row">Trash / 3x</th><td>To erase the entire loop, tap STOP three times within five seconds of the first tap. The third tap erases only if the PROFILER reports STOPPED. In 3.0.4 this replaces the one-second hold.</td></tr>
               <tr><th scope="row">TRIGGER</th><td>Retrigger playback from the start. From STOPPED, hold to play and release to stop. This is a press-and-release control, not a toggle.</td></tr>
               <tr><th scope="row">REVERSE</th><td>Switch the loop's playback direction.</td></tr>
               <tr><th scope="row">SPEED</th><td>Switch between normal and half speed.</td></tr>
+              <tr><th scope="row">UNDO / REDO</th><td>Tap once to undo the last recording, then again to restore it. This button becomes available after the first recording, not while the loop is empty or the first take is still recording.</td></tr>
             </tbody>
           </table>
+          <p class="doc-warning"><strong>Undo is not Erase.</strong> With an overdub, UNDO / REDO lets you hear the loop with or without the last layer. With no overdub, it can undo the original recording itself. Use STOP 3x only when you want to clear the whole loop.</p>
+          <p>The trash counter resets after five seconds, when you close the panel or when you use another Looper control. The three-tap gesture applies only to the on-screen STOP button. A pedal uses <a href="../midi/index.html#looper-midi">separate Stop and Erase commands</a>.</p>
           <h3>State and live position</h3>
           <p>The panel follows Looper state changes reported by the PROFILER, including changes from the hardware or a MIDI controller connected directly to it. The live bar and percentage show position values reported by a supported Player Level 3; they are not a timer or a duration estimate. If no position is being reported, the bar stays unfilled and the percentage is hidden, even if the panel shows PLAY or OVERDUB.</p>
           <p class="doc-warning"><strong>Use one open Looper panel at a time.</strong> If playback works but position is missing, close the Looper panel on any other connected device. The app can still show transport state without a live position.</p>
@@ -165,12 +169,23 @@
           <h2>External controllers <span class="doc-tag">Wi-Fi</span> <span class="doc-tag usb">USB MIDI</span></h2>
           <h3>Bluetooth MIDI pedals</h3>
           <p>Connect a supported Bluetooth MIDI pedal such as M-VAVE Chocolate to StajPilot. Version 3.0.3 also recognizes Hotone Pulze Control (EC-2) and NEXFOOT during Bluetooth MIDI discovery. Match the controller's MIDI channel to <strong>APP MIDI CH</strong>. For Wi-Fi Setlists, FX Scenes, navigation, effect control and Looper, use the <a href="../midi/index.html">StajPilot Wi-Fi MIDI specification</a>. These mappings are not a USB MIDI specification. Follow your platform guide for pedal setup with USB MIDI.</p>
-          <h3>Rotary encoders <span class="doc-tag">Wi-Fi</span></h3>
-          <p>From version 3.0.4, open <strong>ROTARY</strong> in <strong>SETTING</strong> to assign an action and sensitivity to each rotary input. Adjust Morph, Gain, Rig Volume or Master Volume in STAJ, or select an editable control in PILOT and use an encoder assigned to <strong>PILOT Selected Knob</strong>. See the <a href="../midi/index.html#rotary-midi">NEXFOOT setup and rotary MIDI values</a>.</p>
+          <p>In Wi-Fi STAJ, a blue settings gear means at least one Bluetooth MIDI pedal is connected. Blue corners count pedals clockwise from the top left, up to four. A full blue border means five or more.</p>
+          <h3 id="rotary">LIVTRA NEXFOOT rotary encoders <span class="doc-tag">Wi-Fi</span></h3>
+          <p>In 3.0.4, you can keep three knobs ready for live adjustments and use a fourth to edit different parameters without remapping it.</p>
+          <ol>
+            <li>Set the four NEXFOOT knobs to <strong>Relative</strong> with CC 90&ndash;93. <a href="../midi/index.html#rotary-midi">See the exact pedal settings</a>.</li>
+            <li>Connect StajPilot to the PROFILER over Wi-Fi. In STAJ, tap the gear and match <strong>APP MIDI CH</strong> to the pedal. The default is channel 2.</li>
+            <li>Tap the Bluetooth icon and select the NEXFOOT. Once it shows <strong>CONNECTED</strong>, return to <strong>SETTING</strong>. On iPhone and iPad, use the in-app list even if the pedal is absent from the system Bluetooth list.</li>
+            <li>Tap the rotary knob icon. For each CC, choose an action and a sensitivity, then tap <strong>SAVE</strong> in ROTARY. If you changed APP MIDI CH, save that change in SETTING too.</li>
+          </ol>
+          <figure class="doc-photo"><a href="../assets/images/manual-rotary-3-0-4.png"><img src="../assets/images/manual-rotary-3-0-4.png" width="1920" height="1080" loading="lazy" alt="ROTARY example: CC 90 Gain, 91 Rig Volume, 92 Morph, 93 PILOT Selected Knob and 94 No action, all set to ACCEL"></a><figcaption>Example from the <a href="https://www.youtube.com/watch?v=DqRST5FCSSw">NEXFOOT walkthrough</a>. These are custom assignments, not the defaults.</figcaption></figure>
+          <p><strong>In STAJ:</strong> Turn A for Gain, B for Rig Volume or C to move between the rig's Base and Morph sounds. You can also assign Master Volume. In this setup D does nothing in STAJ.</p>
+          <p><strong>In PILOT:</strong> Only an encoder assigned to <strong>PILOT Selected Knob</strong> responds. For example, tap the Mix label in Dual Delay and turn D. Tap Feedback 1 and turn D again. Now D changes Feedback 1 without changing Mix. The STAJ assignments on A, B and C are inactive in PILOT.</p>
+          <p><strong>ACCEL</strong> makes slow turns precise and fast turns cover more of the range. For a consistent change per click, choose a fixed percentage instead. <a href="../midi/index.html#rotary-midi">Sensitivity options and MIDI values</a>.</p>
           <h3>Keyboard and gamepad <span class="doc-tag">Wi-Fi</span></h3>
           <ol>
             <li>Put an 8BitDo Micro in <strong>keyboard mode</strong> and pair it in your phone or tablet's Bluetooth settings.</li>
-            <li>In StajPilot, open the keyboard icon in <strong>SETTING</strong>. Turn on <strong>KEYBOARD CONTROL</strong>, pick a button and assign an input key and actions. Unused buttons can stay unassigned; use a distinct key for each mapped button.</li>
+            <li>In StajPilot, tap the gamepad icon in <strong>SETTING</strong>. Turn on <strong>KEYBOARD CONTROL</strong>, pick a button and assign an input key and actions. Unused buttons can stay unassigned; use a distinct key for each mapped button.</li>
             <li>Assign short and long press actions, up to 30 in total. For Morph, choose normal triggering or press/release for momentary operation. Test Bluetooth range in the venue before performing.</li>
           </ol>
           <figure class="doc-photo"><a href="../assets/images/manual-keyboard.jpg"><img src="../assets/images/manual-keyboard.jpg" width="2000" height="1200" loading="lazy" alt="Keyboard Control screen showing the Micro button map and input and action selectors"></a><figcaption>The Keyboard Control mapping screen.</figcaption></figure>

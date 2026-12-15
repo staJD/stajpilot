@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StajPilot MIDI Specification | Wi-Fi</title>
-  <meta name="description" content="StajPilot's app MIDI Program Change and Control Change assignments for the Wi-Fi connection.">
+  <meta name="description" content="StajPilot Wi-Fi MIDI reference: Program Change, FX, Morph, tempo, tuner, LIVTRA NEXFOOT rotary setup and Looper commands.">
   <link rel="stylesheet" href="../assets/styles.css">
-  <link rel="stylesheet" href="../assets/manual.css">
+  <link rel="stylesheet" href="../assets/manual.css?v=3-0-4">
 </head>
 <body class="doc-page">
   <header class="site-header"><div class="header-inner">
@@ -53,7 +53,8 @@
               <tr><th scope="row"><code>78</code></th><td>Next slot, following PILOT swipe and Cross-Bank rules.</td></tr>
             </tbody>
           </table>
-          <p>Browser Mode ignores scene recall and numbered slot commands. PC 77/78 step between Browser rigs instead. Use the app's navigation to stay in the current setlist order.</p>
+          <p>In Browser Mode, PC 70/76 move between groups of rigs and PC 77/78 step between individual rigs. Scene and numbered slot commands are ignored.</p>
+          <p>In Setlist Mode, send these commands to <strong>StajPilot</strong>, not directly to the PROFILER. Only the app knows the order of your setlist.</p>
         </section>
         <section id="effects">
           <h2>FX Control Change (CC)</h2>
@@ -86,24 +87,41 @@
         </section>
         <section id="rotary-midi">
           <h2>Rotary encoders <span class="doc-tag">Wi-Fi</span></h2>
-          <p>Requires StajPilot 3.0.4 or later and an active Wi-Fi connection to the PROFILER. Pair the controller with StajPilot over Bluetooth MIDI and use the channel set in <strong>APP MIDI CH</strong>.</p>
+          <p>From 3.0.4, CC 90&ndash;94 provide five independently assignable rotary inputs. The CC number identifies the knob. The value tells StajPilot which way it turned, <strong>not</strong> where to set the parameter.</p>
           <table class="doc-table">
             <thead><tr><th scope="col">CC</th><th scope="col">Value</th><th scope="col">Action</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><code>90&ndash;94</code></th><td><code>0</code></td><td>Decrease one step.</td></tr>
-              <tr><th scope="row"><code>90&ndash;94</code></th><td><code>1&ndash;127</code></td><td>Increase one step.</td></tr>
+              <tr><th scope="row"><code>90&ndash;94</code></th><td><code>0</code></td><td>Left / down: decrease by one step.</td></tr>
+              <tr><th scope="row"><code>90&ndash;94</code></th><td><code>1&ndash;127</code></td><td>Right / up: increase by one step. Both 1 and 127 mean one step.</td></tr>
             </tbody>
           </table>
-          <p>These inputs use the NEXFOOT relative value convention. Each MIDI message moves one step. The value sets the direction, and StajPilot's sensitivity setting determines the step size.</p>
+          <p><strong>One message = one step.</strong> Use a relative encoder that sends <code>0</code> to the left and <code>127</code> to the right. A controller that sends two positive values for opposite directions will increase in both directions.</p>
           <h3>Set up a LIVTRA NEXFOOT</h3>
           <ol>
-            <li>In the NEXFOOT editor, set each knob's <strong>Turn</strong> message to <strong>Control Change</strong> in <strong>Relative</strong> mode, with <strong>Min 0</strong> and <strong>Max 127</strong>.</li>
-            <li>Use CC 90&ndash;93 for the four knobs, for example, and match <strong>APP MIDI CH</strong> (channel 2 by default). CC 94 is available for another compatible input.</li>
-            <li>In StajPilot, open <strong>ROTARY</strong> from <strong>SETTING</strong>. Assign an action and sensitivity for each CC you use, then save.</li>
+            <li>In the NEXFOOT editor, configure <strong>Turn</strong>, not Press. Set Type to <strong>Control Change</strong>, Knob response to <strong>Relative</strong>, Min to <strong>0</strong> and Max to <strong>127</strong>.</li>
+            <li>Give each knob a different CC number. Match the pedal's channel to <strong>APP MIDI CH</strong> (default: 2), then write the settings to the pedal.</li>
+            <li>Connect the PROFILER to StajPilot over Wi-Fi. In StajPilot, open <strong>SETTING</strong>, tap the Bluetooth icon and connect the NEXFOOT. Return to SETTING and tap the knob icon to open <strong>ROTARY</strong>.</li>
+            <li>Choose an action and sensitivity for each CC. Tap <strong>SAVE</strong>, then return to STAJ or PILOT to try the controls.</li>
           </ol>
-          <p><strong>STAJ</strong> supports Morph, Gain, Rig Volume and Master Volume. In <strong>PILOT</strong>, use <strong>PILOT Selected Knob</strong> and select an editable control before turning the encoder.</p>
-          <p>With fresh settings, CC 90 is assigned to Morph, CC 91&ndash;94 are set to <strong>No action</strong>, and all inputs use <strong>ACCEL</strong>. Choose ACCEL for a step size that grows from 0.5% to 5% as you turn faster, or choose a fixed step of 0.5%, 1%, 2%, 3%, 5% or 10%. Switches and lists move one option per message.</p>
-          <p><a href="https://www.youtube.com/watch?v=DqRST5FCSSw">Watch the NEXFOOT setup walkthrough</a></p>
+          <h3>Four-knob example from the video</h3>
+          <table class="doc-table">
+            <thead><tr><th scope="col">Knob</th><th scope="col">CC</th><th scope="col">Action</th><th scope="col">Mode</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td><code>90</code></td><td>Gain</td><td>STAJ</td></tr>
+              <tr><th scope="row">B</th><td><code>91</code></td><td>Rig Volume</td><td>STAJ</td></tr>
+              <tr><th scope="row">C</th><td><code>92</code></td><td>Morph</td><td>STAJ</td></tr>
+              <tr><th scope="row">D</th><td><code>93</code></td><td>PILOT Selected Knob</td><td>PILOT</td></tr>
+            </tbody>
+          </table>
+          <p>CC 94 is unused in this example. You can assign it to another compatible input. <strong>Defaults:</strong> CC 90 = Morph, CC 91&ndash;94 = No action. All five start on ACCEL.</p>
+          <p><strong>STAJ only:</strong> Gain, Rig Volume, Master Volume and Morph. <strong>PILOT only:</strong> PILOT Selected Knob. First select an editable control on screen. The other rotary assignments are ignored in PILOT.</p>
+          <h3>Sensitivity per input</h3>
+          <ul>
+            <li><strong>ACCEL:</strong> The first click or a change of direction moves 0.5% of the range. Keep turning in the same direction to increase the step from 0.5% (200 ms or more between clicks) to 5% (40 ms or less).</li>
+            <li><strong>Fixed:</strong> Choose 0.5%, 1%, 2%, 3%, 5% or 10% of the range per click, regardless of speed.</li>
+            <li><strong>Switches and lists:</strong> Each message moves by one position, regardless of sensitivity.</li>
+          </ul>
+          <p><a href="../manual/index.html#rotary">See the ROTARY screen</a> &middot; <a href="https://www.youtube.com/watch?v=DqRST5FCSSw">Watch the NEXFOOT setup walkthrough</a></p>
         </section>
         <section id="looper-midi">
           <h2>Looper control <span class="doc-tag">Wi-Fi</span></h2>
@@ -112,15 +130,16 @@
             <thead><tr><th scope="col">CC</th><th scope="col">Action</th><th scope="col">Values</th></tr></thead>
             <tbody>
               <tr><th scope="row"><code>102</code></th><td>REC / PLAY / DUB</td><td><code>1</code> = press.</td></tr>
-              <tr><th scope="row"><code>103</code></th><td>Stop</td><td><code>1</code> = stop without erasing.</td></tr>
+              <tr><th scope="row"><code>103</code></th><td>Stop</td><td><code>1</code> = stop. This does not increment the on-screen erase counter.</td></tr>
               <tr><th scope="row"><code>104</code></th><td>Trigger</td><td><code>1</code> = press; <code>0</code> = release. Send one message for each edge, not a stream of repeated values.</td></tr>
               <tr><th scope="row"><code>105</code></th><td>Reverse</td><td><code>1</code> = switch playback direction.</td></tr>
               <tr><th scope="row"><code>106</code></th><td>Speed</td><td><code>1</code> = switch between normal and half speed.</td></tr>
-              <tr><th scope="row"><code>107</code></th><td>Erase loop</td><td><code>1</code> = erase a known, non-empty loop. Assign a deliberate gesture such as a long press on the pedal.</td></tr>
+              <tr><th scope="row"><code>107</code></th><td>Erase loop</td><td><code>1</code> = erase the entire loop with one message. Assign a deliberate gesture such as a long press on the pedal.</td></tr>
               <tr><th scope="row"><code>108</code></th><td>StajPilot Looper panel</td><td><code>0</code> = close; <code>1</code> = open; <code>2</code> = toggle. This does not start or stop playback.</td></tr>
             </tbody>
           </table>
-          <p>For one-shot controls, send value <code>1</code>, not <code>127</code>. Only Trigger needs a release message. On a Chocolate pedal, use its <strong>Press down / release</strong> mode for Trigger. For example, another switch can use <strong>Step short or step long</strong> with <code>CC 105 = 1</code> for Reverse and <code>CC 108 = 2</code> for the panel.</p>
+          <p class="doc-warning"><strong>Screen vs. pedal in 3.0.4:</strong> The three-tap STOP gesture is for the touchscreen only. Do not send three CC 103 messages to erase. A single <code>CC 107 = 1</code> can erase the loop without a confirmation tap. <strong>UNDO / REDO</strong> is an on-screen control with no assigned StajPilot CC.</p>
+          <p>For one-shot Looper controls, send value <code>1</code>, not <code>127</code>. Only Trigger needs a release message. On a Chocolate pedal, use its <strong>Press down / release</strong> mode for Trigger. For example, another switch can use <strong>Step short or step long</strong> with <code>CC 105 = 1</code> for Reverse and <code>CC 108 = 2</code> for the panel.</p>
           <p><a href="../manual/index.html#looper">Open the Looper manual &rarr;</a></p>
         </section>
       </div>

@@ -65,7 +65,7 @@ test('platform pages separate USB MIDI from Wi-Fi and link to shared release not
   assert.match(home, /Stage 3 features are developed for Wi-Fi first/);
   assert.match(home, /Limits on the data the PROFILER sends over USB MIDI/);
   assert.match(home, /id="updates"/);
-  for (const version of ['3-0-3', '3-0-2', '3-0-1', '3-0-0']) assert.ok(home.includes(`id="version-${version}"`));
+  for (const version of ['3-0-4', '3-0-3', '3-0-2', '3-0-1', '3-0-0']) assert.ok(home.includes(`id="version-${version}"`));
   for (const [platform, usbPorts] of [
     ['ios', 'PROFILER USB-B only'],
     ['android', 'PROFILER USB-B or compatible USB-A'],
@@ -171,7 +171,9 @@ test('Looper release notes, manual and MIDI reference agree on the Wi-Fi workflo
   assert.match(manual, /Not available over USB MIDI/i);
   assert.match(manual, /Use one open Looper panel at a time/);
   assert.match(manual, /href="\.\.\/midi\/index.html#looper-midi"/);
-  assert.ok(fs.statSync(path.join(__dirname, 'assets/images/manual-looper.jpg')).size > 0);
+  assert.match(manual, /UNDO \/ REDO/);
+  assert.match(manual, /three times within five seconds/);
+  assert.doesNotMatch(manual, /Hold STOP for one second/i);
   const midi = read('midi/index.html').match(/<section id="looper-midi">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(midi);
   const rows = [...midi.matchAll(/<tr><th scope="row"><code>(\d+)<\/code><\/th><td>([^<]+)<\/td><td>(.*?)<\/td><\/tr>/g)];
@@ -181,4 +183,28 @@ test('Looper release notes, manual and MIDI reference agree on the Wi-Fi workflo
   ]);
   assert.match(rows[2][3], /<code>1<\/code> = press; <code>0<\/code> = release/);
   assert.match(rows[6][3], /<code>0<\/code> = close; <code>1<\/code> = open; <code>2<\/code> = toggle/);
+  assert.match(midi, /CC 107 = 1/);
+  assert.match(midi, /UNDO \/ REDO<\/strong> is an on-screen control with no assigned StajPilot CC/);
+});
+
+test('3.0.4 distinguishes the video mapping from the rotary defaults', () => {
+  const read = page => fs.readFileSync(path.join(__dirname, page), 'utf8');
+  const release = read('index.html').match(/<article id="version-3-0-4">([\s\S]*?)<\/article>/)?.[1];
+  for (const target of ['manual/index.html#rotary', 'manual/index.html#looper', 'midi/index.html#rotary-midi']) {
+    assert.ok(release.includes(`href="${target}"`));
+  }
+  const manual = read('manual/index.html');
+  assert.match(manual, /id="rotary"/);
+  const reference = read('midi/index.html');
+  assert.match(reference, /href="#rotary-midi"/);
+  const rotary = reference.match(/<section id="rotary-midi">([\s\S]*?)<\/section>/)?.[1];
+  for (const page of [release, manual, rotary]) assert.ok(page.includes('https://www.youtube.com/watch?v=DqRST5FCSSw'));
+  const rows = [...rotary.matchAll(/<th scope="row">([A-D])<\/th><td><code>(\d+)<\/code><\/td><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)];
+  assert.deepEqual(rows.map(row => row.slice(1)), [
+    ['A', '90', 'Gain', 'STAJ'], ['B', '91', 'Rig Volume', 'STAJ'],
+    ['C', '92', 'Morph', 'STAJ'], ['D', '93', 'PILOT Selected Knob', 'PILOT'],
+  ]);
+  assert.match(rotary, /CC 90 = Morph, CC 91&ndash;94 = No action/);
+  assert.match(rotary, /<code>0<\/code><\/td><td>Left \/ down/);
+  assert.match(rotary, /<code>1&ndash;127<\/code><\/td><td>Right \/ up/);
 });

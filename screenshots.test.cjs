@@ -8,6 +8,8 @@ const captures = {
   'wifi-pilot-2-0-7.png': [2000, 1200],
   'wifi-morph-2-0-7.png': [1920, 1080],
   'wifi-tuner-led-2-0-7.png': [1280, 800],
+  'manual-looper-3-0-4.png': [1980, 576],
+  'manual-rotary-3-0-4.png': [1920, 1080],
 };
 
 for (const [name, dimensions] of Object.entries(captures)) {
@@ -18,25 +20,34 @@ for (const [name, dimensions] of Object.entries(captures)) {
   });
 }
 
+function checkCapture(page, html, name, [width, height] = captures[name]) {
+  const link = [...html.matchAll(/<a href="([^"]+)"[^>]*><img src="([^"]+)"([^>]+)>/g)]
+    .find(match => path.basename(match[2]) === name);
+  assert.ok(link, `Missing linked screenshot: ${name}`);
+  assert.equal(link[1], link[2], 'Full-size link must open the displayed capture');
+  assert.ok(link[3].includes(`width="${width}" height="${height}"`));
+  assert.ok(fs.statSync(path.resolve(__dirname, path.dirname(page), link[2])).size > 0);
+}
+
 for (const page of ['index.html', 'ios/index.html', 'android/index.html']) {
-  test(`${page} uses Wi-Fi captures with matching full-size links and dimensions`, () => {
+  test(`${page} links to the full STAJ capture and the shared illustrated manual`, () => {
     const html = fs.readFileSync(path.join(__dirname, page), 'utf8');
-    for (const name of ['wifi-staj-2-0-7.png', 'wifi-pilot-2-0-7.png', 'wifi-tuner-led-2-0-7.png']) {
-      assert.ok(html.includes(name), `Missing ${name}`);
-    }
-    for (const match of html.matchAll(/<a href="([^"]+)"[^>]*><img src="([^"]*wifi-[^"]+)"([^>]+)>/g)) {
-      assert.equal(match[1], match[2], 'Full-size link must open the displayed capture');
-      const dimensions = captures[path.basename(match[2])];
-      assert.ok(dimensions);
-      assert.ok(match[3].includes(`width="${dimensions[0]}" height="${dimensions[1]}"`));
-      assert.ok(fs.existsSync(path.resolve(__dirname, path.dirname(page), match[2])));
-    }
+    checkCapture(page, html, 'wifi-staj-2-0-7.png');
+    assert.ok(html.includes(`href="${page === 'index.html' ? '' : '../'}manual/index.html"`));
     assert.doesNotMatch(html, /stage2-pilot-photo\.png|(?:ios|android)-main-controller\.png|staj-mode-lenovo-20261023\.png/);
     assert.doesNotMatch(html, /PILOT editing is not available in Wi-Fi mode|does not intercept proprietary/);
     assert.doesNotMatch(html, /custom-tuner-demo\.png/);
-    assert.match(html, /2\.0\.7/);
   });
 }
+
+test('the manual links to full-size STAJ, PILOT, tuner, Looper and ROTARY screens', () => {
+  const page = 'manual/index.html';
+  const html = fs.readFileSync(path.join(__dirname, page), 'utf8');
+  for (const name of ['wifi-staj-2-0-7.png', 'wifi-pilot-2-0-7.png', 'manual-looper-3-0-4.png', 'manual-rotary-3-0-4.png']) {
+    checkCapture(page, html, name);
+  }
+  checkCapture(page, html, 'manual-tuner.jpg', [1600, 900]);
+});
 
 test('the iOS USB connection diagram remains in the guide', () => {
   const html = fs.readFileSync(path.join(__dirname, 'ios/index.html'), 'utf8');
